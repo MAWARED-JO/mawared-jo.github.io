@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mawared</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: practical and trustworthy, for site engineers and scrap buyers in Jordan
+   IDEA: a weighbridge ticket: every deal ends in a confirmed weight and a receipt
+   PICTURE: the live listing board, offer cards and receipt are the picture
+   COLOUR and TYPE: Mawared green field and buttons, white cards, amber and blue status chips; Inter, Cairo for Arabic
+   LAYOUT: header, content up to 1200px, two columns that stack below 900px, one column on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F7F3,#0D1510);--card:light-dark(#FFFFFF,#152019);--ink:light-dark(#121A14,#E7EFE9);--muted:light-dark(#4F5A52,#A9B6AC);
+--line:light-dark(#DCE3DB,#2A382E);--field:light-dark(#C2CCC1,#3D4F42);--green:light-dark(#1D6B32,#5DBB76);--gink:light-dark(#FFFFFF,#08160C);
+--tint:light-dark(#E7F1E6,#1B3223);--tile:light-dark(#DCE8DC,#203628);--amber-bg:light-dark(#FCEFC4,#3B3015);--amber:light-dark(#6E4400,#F3CB70);
+--blue-bg:light-dark(#E2EDFB,#16263C);--blue:light-dark(#1C4A86,#A3C6F3);--red:light-dark(#8A2B1E,#FF9F8E);--hero:light-dark(#1D6B32,#123D20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:Cairo,system-ui,sans-serif;line-height:1.7}
+a{color:var(--green)}
+button{font:inherit}
+h1{font-size:clamp(28px,4vw,36px);line-height:1.15;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0;font-weight:700}
+h3{font-size:18px;line-height:1.35;margin:0;font-weight:700}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:24px}
+.top{background:var(--card);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--green);text-decoration:none;min-height:44px}
+.nav{display:flex;flex-wrap:wrap;gap:4px}
+.nav a,.nav button{padding:8px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;background:none;border:0;cursor:pointer}
+.nav a[aria-current=page]{background:var(--tint);color:var(--green)}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.3}
+.av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--tint);color:var(--green);font-weight:700;display:grid;place-items:center;font-size:14px}
+.btn{font-size:15px;font-weight:700;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--field);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn.pri{background:var(--green);border-color:var(--green);color:var(--gink)}
+.btn.out{border:2px solid var(--green);color:var(--green)}
+.btn.sm{min-height:44px;padding:0 14px;font-size:14px}
+.btn.pill{border-radius:999px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+main{padding-block:28px 64px}
+main.flush{padding-block:0}
+.stack{display:flex;flex-direction:column}
+.g4{gap:4px}.g8{gap:8px}.g12{gap:12px}.g16{gap:16px}.g20{gap:20px}.g24{gap:24px}
+.sb{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.muted{color:var(--muted)}
+.hint{color:var(--muted);font-size:14px}
+.err{color:var(--red);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card.best{border:2px solid var(--green)}
+.cols{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.mainc{flex:999 1 560px}.sidec{flex:1 1 300px;display:flex;flex-direction:column;gap:16px}
+.badge{padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.b-green{background:var(--green);color:var(--gink)}.b-tint{background:var(--tint);color:var(--green)}.b-amber{background:var(--amber-bg);color:var(--amber)}.b-blue{background:var(--blue-bg);color:var(--blue)}.b-grey{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:16px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--ink);width:100%;text-align:start;cursor:pointer}
+div.row{cursor:default}
+.thumb{flex:none;width:60px;height:60px;border-radius:12px;background:var(--tile);color:var(--green);display:grid;place-items:center;overflow:hidden}
+.thumb.lg{width:88px;height:88px;border-radius:14px}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.grow{flex:1}
+.lbl{font-weight:700;font-size:15px;padding:0;margin:0 0 8px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+input[type=text],input[type=date],input[type=search],select,textarea{font:inherit;font-size:16px;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--field);background:var(--card);color:var(--ink);width:100%}
+textarea{padding:12px 14px;min-height:88px;resize:vertical}
+select{cursor:pointer}
+.inrow{display:flex;gap:10px}
+.unit{flex:none;min-height:50px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;font-weight:700;font-size:15px}
+.opt{min-height:50px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}
+.opt[aria-pressed=true]{border:2px solid var(--green);background:var(--tint);color:var(--green);font-weight:700}
+.opt.pill{border-radius:999px;min-height:44px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.two{display:flex;flex-wrap:wrap;gap:16px}.two>*{flex:1 1 240px}
+.photos{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.ph{width:112px;display:flex;flex-direction:column;gap:6px}
+.ph img{width:112px;height:112px;border-radius:14px;object-fit:cover;display:block}
+.drop{position:relative;width:112px;height:112px;border-radius:14px;border:2px dashed #8DB596;background:var(--bg);color:var(--green);font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;text-align:center}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.drop:focus-within{outline:2px solid var(--green);outline-offset:2px}
+.flash{padding:14px 18px;border-radius:14px;background:var(--tint);color:var(--green);font-weight:600;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.price{font-size:30px;font-weight:800;white-space:nowrap;line-height:1.2}
+.price small{font-size:15px;font-weight:500;color:var(--muted)}
+.box{padding:12px 14px;border-radius:12px;background:var(--bg);font-size:14px;color:var(--muted)}
+.hero{background:var(--hero);color:#fff}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between;padding-block:clamp(40px,6vw,72px)}
+.hero h1{font-size:clamp(36px,5vw,56px);line-height:1.08;max-width:600px}
+html[lang=ar] .hero h1{line-height:1.3}
+.hero .lead{font-size:20px;color:#E3F0E4;max-width:520px}
+.eyebrow{font-size:15px;font-weight:600;color:#CFE5D1}
+.trust{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.trust li{display:flex;align-items:center;gap:12px}
+.live{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);font-size:14px;font-weight:600}
+.roles{flex:1 1 360px;max-width:460px;color:var(--ink)}
+.role{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.role.sel{border:2px solid var(--green);background:var(--tint)}
+.role .ic{flex:none;width:52px;height:52px;border-radius:14px;background:var(--tint);color:var(--green);display:grid;place-items:center}
+.role.sel .ic{background:var(--green);color:var(--gink)}
+.how{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:20px}
+.how li{flex:1 1 230px}
+.num{width:40px;height:40px;border-radius:50%;background:var(--green);color:var(--gink);font-weight:700;display:grid;place-items:center}
+.cta{display:flex;align-items:center;gap:18px;padding:24px;border-radius:20px;background:var(--green);color:var(--gink);text-decoration:none}
+.cta .ic{flex:none;width:56px;height:56px;border-radius:50%;background:var(--gink);color:var(--green);display:grid;place-items:center}
+.bell{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.dot{position:absolute;top:-4px;inset-inline-end:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#C0392B;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.menu{position:absolute;inset-inline-end:24px;top:100%;margin-top:6px;width:min(380px,calc(100vw - 32px));max-height:420px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 36px rgba(0,0,0,.2);padding:8px}
+.menu .it{display:block;width:100%;text-align:start;padding:10px 12px;border-radius:10px;border:0;background:none;color:var(--ink);font-size:14px;cursor:pointer;min-height:44px;line-height:1.45}
+.menu .it.new{background:var(--tint)}
+.menu .it small{display:block;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.steps li{display:flex;align-items:center;gap:12px}
+.stp{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--field)}
+.stp.done{background:var(--green);border-color:var(--green);color:var(--gink)}
+.stp.now{border:3px solid var(--green)}
+.steps li.now{font-weight:700}.steps li.todo{color:var(--muted)}
+dl.rc{margin:0;display:flex;flex-direction:column;gap:10px}
+dl.rc div{display:flex;justify-content:space-between;gap:16px}
+dl.rc dt{color:var(--muted)}dl.rc dd{margin:0;text-align:end}
+.total{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.total b{font-size:30px;color:var(--green);white-space:nowrap}
+.empty{padding:36px 24px;border:1px dashed var(--field);border-radius:20px;text-align:center;color:var(--muted);background:var(--card);display:flex;flex-direction:column;gap:14px;align-items:center}
+.cards{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}.cards>*{flex:1 1 330px}
+.strip{display:flex;gap:8px;overflow-x:auto}.strip img{flex:none;width:64px;height:64px;border-radius:10px;object-fit:cover}
+.msgs{display:flex;flex-direction:column;gap:8px}
+.msg{align-self:flex-end;max-width:85%;padding:8px 12px;border-radius:12px;background:var(--tint);font-size:14px}
+.hist div{display:flex;gap:12px;padding-block:6px;border-bottom:1px solid var(--line);font-size:15px}
+.hist span{flex:1}.hist span:last-child{text-align:end;font-weight:600}
+.foot{border-top:1px solid var(--line);background:var(--card)}
+.calc .sb>span:last-child{white-space:nowrap;margin-inline-start:8px}
+.calc{background:var(--tint);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--ink)}
+.rate{color:var(--amber);font-weight:700}
+.foot .lnk{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;min-height:0}
+.foot .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);align-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.practice{background:var(--amber-bg);color:var(--amber);font-size:14px}
+.practice .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:6px}
+.practice select{color:var(--ink)}
+@media(max-width:600px){.wrap{padding-inline:16px}.menu{inset-inline-end:16px}.card{padding:18px}.price{font-size:26px}}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop 1.6s ease-out}@keyframes pop{0%{box-shadow:0 0 0 4px var(--amber-bg);background:var(--amber-bg)}100%{box-shadow:0 0 0 0 transparent}}}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:24px">Loading Mawared…</p></div>
+<script>
+(function () {
+'use strict';
+const T = {
+en: {
+title:'Mawared', brand:'Mawared',
+navHow:'How it works', navSellers:'For sellers', navBuyers:'For buyers', navHome:'Home', navList:'List scrap', navReceipts:'Receipts',
+navToBuyer:'Switch to buyer', navFind:'Find scrap', navMyOffers:'My offers', navToSeller:'Switch to seller', navBack:'Back to website',
+teamTools:'Team tools', sellerAcct:'Seller account', buyingAs:'Buying as', notifs:'Notifications', noNotifs:'No notifications yet.', readAll:'Mark all as read',
+eyebrow:'B2B scrap marketplace · Jordan', heroTitle:'Your scrap is worth more than you think',
+heroSub:'Verified buyers, confirmed weights and a receipt for every deal.',
+trust1:'Every buyer is verified', trust2:'Weight confirmed by both sides', trust3:'A digital receipt for every deal',
+liveLine:'Steel guide ({date}): {g} per ton · open listings: {n}',
+howUse:'How will you use Mawared?', roleSell:'I have scrap to sell', roleSellSub:'Construction companies and site teams',
+roleBuy:'I buy scrap', roleBuySub:'Recycling plants and steel factories',
+howTitle:'How a deal works', howSub:'From listing to receipt, every step is recorded in Mawared.',
+how1t:'List your scrap', how1:'Add photos, the material and an estimated quantity. The exact weight is confirmed at pickup.',
+how2t:'Compare offers', how2:'Verified buyers send a price per ton, shown next to today’s market guide.',
+how3t:'Pickup and weighing', how3:'A Mawared partner collector comes to your site at the time you chose and weighs the load.',
+how4t:'Confirm and get paid', how4:'Both sides confirm the weight, and you get a digital receipt with the payment.',
+footCopy:'© 2026 Mawared · Amman, Jordan', footTeam:'Team: market guide', asUser:'View as a normal user', asOwner:'Back to owner view', rating1:'1 rating', ratingsN:'{n} ratings', noRatings:'No ratings yet', rateAsk:'How was your deal with {name}? Rate them:', youRated:'You rated {name} {s} ★. Thank you!', starsN:'{n} stars', sendMgr:'Send to manager (WhatsApp)', globalNow:'Global price: ${usd} per ton (HMS 1&2 80:20, delivered to Turkey)', localGuide:'Mawared guide for Jordan: {g}', calcTitle:'Cost calculator', calcScrap:'Scrap ({q} × {p} per ton)', calcFee:'Mawared fee ({r}% of the scrap price)', calcTotal:'Estimated total', calcNote:'Final amounts use the weight confirmed at pickup. The Mawared fee is paid by the buyer.', sellerNoFee:'Sellers pay no fee: you receive the full price.', feeLine:'Mawared fee: {f}', monthBill:'Your Mawared bill this month: {f} for {q} confirmed. It is billed at the end of the month.', updatedOn:'updated {date}', footDemo:'Demo data is saved in this browser only.',
+footPhotos:'Photos couldn’t be saved after reload: browser storage is full.',
+reset:'Reset demo', resetAsk:'Delete all listings, offers and receipts?', resetYes:'Yes, reset', cancel:'Cancel',
+gm:'Good morning', ga:'Good afternoon', ge:'Good evening',
+ctaList:'List scrap', ctaListSub:'Take a photo and get offers from verified buyers',
+yourListings:'Your listings', noListings:'No listings yet. List your first scrap and verified buyers can send offers right away.',
+noOffersYet:'No offers yet', postedAgo:'Posted {ago}', scheduled:'Scheduled', pickupOn:'Pickup {date}, {slot}',
+weighedB:'Weighed', weighedMeta:'{w} t · waiting for the buyer to confirm', completed:'Completed', receiptReady:'{w} t · receipt ready',
+removed:'Removed', removedMeta:'Removed from Mawared', aboutT:'about {q} t',
+guideTitle:'Market guide', dToday:'Today', dYest:'Yesterday', d2:'2 days ago', jd:'JD {v}', perTon:'per ton',
+benchLine:'Global benchmark: ${usd} per ton for HMS 1&2 80:20 scrap delivered to Turkey (source: {src}), converted at 1 USD = {rate} JD, minus an assumed {dl}–{dh}% local discount for transport, sorting and the buyer’s margin.', teamSrc:'Mawared team', withinG:'Within the market guide', belowG:'{p}% below the market guide', aboveG:'{p}% above the market guide', worthAt:'Worth about {v} at the market guide', guideThatDay:'Market guide on {date}: {g} per ton', weighFar:'{w} t is very different from the listing’s estimate of {est}. Check the unit (tons or kg) before confirming.', weighForce:'Use {w} t anyway', fixIt:'Change it',
+sampleGuide:'Sample price · the Mawared team updates it daily', teamGuide:'Published by the Mawared team', noGuideDay:'No guide was published for this day.',
+nextPickup:'Next pickup', noPickup:'No pickups scheduled. Accept an offer to book one.',
+backHome:'Back to home', backListings:'Back to your listings', backPickup:'Back to pickup',
+photos:'Photos', addPhoto:'Add photo', removePhoto:'Remove', photoHint:'JPG, JPEG or PNG · up to 6 photos · added: {n}',
+photoBad:'Only JPG, JPEG or PNG files can be added. Skipped: {names}', photoMax:'You can add up to 6 photos.',
+material:'Material', qty:'Estimated quantity', tonsUnit:'tons', qtyHint:'Numbers only, in tons or kilograms. An estimate is enough: the exact weight is confirmed at pickup.', unitL:'Unit', uT:'tons', uKg:'kg', aboutKg:'about {q} kg', kgN:'{q} kg',
+numWarn:'Only numbers can be typed here, for example 2.5', qtyErr:'Enter the estimated quantity (more than 0).',
+loc:'Pickup location', locPh:'Site name and street', locErr:'Enter the pickup location.', area:'Area',
+when:'Preferred pickup time', pDate:'Pickup date', pSlot:'Pickup time window', dateErr:'Choose a pickup date from today onwards.',
+formErr:'Fill in the boxes marked in red to post your listing.', post:'Post listing', nextTitle:'What happens next',
+next1:'Verified buyers see your listing and send a price per ton.', next2:'You pick the offer that suits you. Offers expire in 24 hours.',
+next3:'A partner collector picks up and weighs the load at your site.', next4:'Both sides confirm the weight and you get a receipt.',
+posted:'Your listing is live. Buyers can see it now.', seeAsBuyer:'See it as a buyer',
+offersH:'Offers', guideToday:'Market guide ({date}): {g} per ton',
+waiting:'Waiting for offers. Buyers can already see this listing.', waitingTip:'Try it: open the buyer page and send an offer.', openBuyer:'Open buyer page',
+verifiedLine:'Verified · {city} · ★ {r} ({d} deals)', bestPrice:'Best price', estLine:'About {v} for {q} (estimate)',
+expIn:'expires in {h} h', expired:'Expired', details:'Details', accept:'Accept',
+buyerAbout:'{type} in {city} with {d} completed deals on Mawared. Pays after both sides confirm the weight.',
+stAccepted:'Accepted', stDeclined:'Not accepted', stWithdrawn:'Withdrawn',
+removeListing:'Remove listing', removeAsk:'Remove this listing? Buyers will no longer see it and open offers will close.', removeYes:'Remove', keep:'Keep it',
+expNote:'Offers expire in 24 hours. The final amount is based on the weight confirmed at pickup.',
+accTitle:'Offer accepted', accSub:'{buyer} will pay {p} per ton for your {item}.',
+collector:'Partner collector', collSub:'Mawared partner · pickup truck', call:'Call', message:'Message',
+callNote:'Sample number: 079 000 0000', msgLbl:'Message to {name}', msgPh:'For example: the scrap is by the north gate', send:'Send', msgSent:'Sent {time}',
+progress:'Deal progress', p1:'Offer accepted', p2:'Collector assigned', p3:'Pickup and weighing', p4:'Buyer confirms weight', p5:'Payment and receipt',
+weighLbl:'Weight from the collector’s scale', scalePhoto:'Scale photo (optional)', addScale:'Add photo', weighErr:'Enter the weight (more than 0).',
+confirmWeight:'Confirm weight', waitBuyer:'Waiting for {buyer} to confirm {w} t.', waitBuyerTip:'Try it: open My offers as {buyer} and confirm.', openMyOffers:'Open My offers',
+rcTitle:'Weight and receipt', weightRec:'Weight recorded at pickup', recorded:'Recorded at pickup · {time}', both:'Both sides confirmed',
+youSeller:'You (seller)', buyerSide:'{buyer} (buyer)', confirmedL:'Confirmed', receipt:'Receipt',
+rMat:'Material', rW:'Confirmed weight', rPrice:'Price', rBuyer:'Buyer', amount:'Amount to you', paid:'Payment sent to your account (demo)',
+copyR:'Copy receipt', copied:'Receipt copied.', copyFail:'Couldn’t copy. Select the receipt text and copy it.', done:'Done', scaleImg:'Scale photo',
+receiptsTitle:'Receipts', noReceipts:'No receipts yet. They appear here when a buyer confirms the weight.',
+findTitle:'Find scrap', searchPh:'Search material or area', search:'Search', allMat:'All materials', allAreas:'All areas',
+openN:'Open listings: {n}', noOpen:'No listings yet. When a seller posts scrap, it appears here instantly.',
+noMatch:'No listings match these filters. Try another material or area.', postAsSeller:'Post one as a seller',
+sellerLine:'Seller: {name} · verified', offersSoFar:'Offers so far: {n}', makeOffer:'Make an offer', changeOffer:'Change offer', withdraw:'Withdraw',
+yourOffer:'Your offer: {p} per ton · {exp}', yourPrice:'Your price (JD per ton)', egPrice:'e.g. 180', priceErr:'Enter a price above 0.', sendOffer:'Send offer',
+offerSent:'Offer sent to {name}. It stays open for 24 hours.',
+myTitle:'My offers', secAction:'Needs your action', secPickups:'Accepted · pickups', secOpen:'Open offers', secDone:'Completed', secClosed:'Closed',
+noMyOffers:'You haven’t sent any offers yet.', confirmAsk:'The collector recorded {w} t. Confirm to complete the deal.', confirmBtn:'Confirm {w} t',
+youPay:'You pay {v}', receiptNo:'Receipt {no}',
+teamTitle:'Daily market guide', teamSub:'Enter the global benchmark once a day. Mawared turns it into a local guide in JD and every page shows it straight away.',
+entry:'Entry · Steel / rebar', date:'Date', usdL:'Global benchmark: HMS 1&2 80:20 scrap, CFR Turkey (USD per ton)',
+usdHint:'Use the latest daily price from a scrap market report (for example BigMint or SteelOrbis), or the LME Steel Scrap CFR Turkey (Platts) closing price.',
+rateL:'Exchange rate (JD per 1 USD)', rateHint:'The dinar is pegged to the US dollar, so this rarely changes.',
+discL:'Local discount (%)', from:'From', to:'to', discHint:'Covers transport to the buyer, sorting and the buyer’s margin. It is an assumption until you check it against prices real Jordanian buyers pay.',
+teamErr:'Check the numbers: they must be positive, and “from” must not be above “to”.', publish:'Publish guide',
+publishedMsg:'Published for {date}: {g} per ton. The seller dashboard, offers and buyer pages show it now.',
+preview:'What sellers and buyers see', guideOn:'Market guide · {date}', benchShort:'Global benchmark: ${usd} per ton (HMS 1&2 80:20, CFR Turkey)',
+history:'Recent entries', hDate:'Date', hGlobal:'Global', hLocal:'Local guide', sampleTag:'sample',
+nOffer:'{buyer} offered {p} per ton for {item}', nConfirmed:'{buyer} confirmed {w} t. Receipt {no} is ready.', nNew:'New listing: {item} in {area}',
+nAccepted:'Your offer for {item} was accepted. Pickup {date}, {slot}.', nDeclined:'Your offer for {item} was not accepted.',
+nWeigh:'{item}: {w} t recorded at pickup. Please confirm.', nRemoved:'{item} was removed by the seller.',
+justNow:'just now', minAgo:'{n} min ago', hAgo:'{n} h ago', dAgo:'{n} d ago', am:'am', pm:'pm', tonsN:'{q} t'
+},
+ar: {
+title:'موارد', brand:'موارد',
+navHow:'كيف يعمل', navSellers:'للبائعين', navBuyers:'للمشترين', navHome:'الرئيسية', navList:'أعلن عن خردة', navReceipts:'الإيصالات',
+navToBuyer:'التبديل إلى مشترٍ', navFind:'ابحث عن خردة', navMyOffers:'عروضي', navToSeller:'التبديل إلى بائع', navBack:'العودة إلى الموقع',
+teamTools:'أدوات الفريق', sellerAcct:'حساب بائع', buyingAs:'تشتري باسم', notifs:'الإشعارات', noNotifs:'لا توجد إشعارات بعد.', readAll:'تعليم الكل كمقروء',
+eyebrow:'سوق الخردة بين الشركات · الأردن', heroTitle:'خردتك تساوي أكثر مما تتوقع',
+heroSub:'مشترون موثّقون، وأوزان مؤكَّدة، وإيصال لكل صفقة.',
+trust1:'كل مشترٍ موثّق', trust2:'الطرفان يؤكدان الوزن', trust3:'إيصال رقمي لكل صفقة',
+liveLine:'دليل الحديد ({date}): {g} للطن · الإعلانات المفتوحة: {n}',
+howUse:'كيف ستستخدم موارد؟', roleSell:'لديّ خردة للبيع', roleSellSub:'شركات المقاولات وفرق المواقع',
+roleBuy:'أشتري الخردة', roleBuySub:'مصانع إعادة التدوير ومصانع الحديد',
+howTitle:'كيف تتم الصفقة', howSub:'من الإعلان حتى الإيصال، كل خطوة مسجّلة في موارد.',
+how1t:'أعلن عن الخردة', how1:'أضف الصور ونوع المادة والكمية التقديرية. يُؤكَّد الوزن الدقيق عند الاستلام.',
+how2t:'قارن العروض', how2:'يرسل المشترون الموثّقون سعرًا للطن، ويظهر بجانبه دليل أسعار اليوم.',
+how3t:'الاستلام والوزن', how3:'يأتي جامع شريك من موارد إلى موقعك في الوقت الذي اخترته ويزن الحمولة.',
+how4t:'أكِّد واستلم أموالك', how4:'يؤكد الطرفان الوزن، وتحصل على إيصال رقمي مع الدفعة.',
+footCopy:'© 2026 موارد · عمّان، الأردن', footTeam:'فريق موارد: دليل الأسعار', asUser:'اعرض كمستخدم عادي', asOwner:'العودة إلى عرض المالك', rating1:'تقييم واحد', ratingsN:'{n} تقييمات', noRatings:'لا تقييمات بعد', rateAsk:'كيف كانت صفقتك مع {name}؟ قيّمه:', youRated:'قيّمت {name} بـ {s} ★. شكرًا لك!', starsN:'{n} نجوم', sendMgr:'أرسل للمدير (واتساب)', globalNow:'السعر العالمي: {usd} دولار للطن (HMS 1&2 80:20 تسليم تركيا)', localGuide:'دليل موارد للأردن: {g}', calcTitle:'حاسبة التكلفة', calcScrap:'الخردة ({q} × {p} للطن)', calcFee:'عمولة موارد ({r}% من سعر الخردة)', calcTotal:'المجموع التقديري', calcNote:'تُحسب المبالغ النهائية حسب الوزن المؤكد عند الاستلام. يدفع المشتري عمولة موارد.', sellerNoFee:'لا يدفع البائع أي عمولة: تحصل على السعر كاملًا.', feeLine:'عمولة موارد: {f}', monthBill:'فاتورة موارد لهذا الشهر: {f} عن {q} مؤكدة، وتُدفع في نهاية الشهر.', updatedOn:'آخر تحديث {date}', footDemo:'بيانات العرض محفوظة في هذا المتصفح فقط.',
+footPhotos:'تعذّر حفظ الصور بعد إعادة التحميل: مساحة التخزين في المتصفح ممتلئة.',
+reset:'إعادة ضبط العرض', resetAsk:'حذف كل الإعلانات والعروض والإيصالات؟', resetYes:'نعم، أعد الضبط', cancel:'إلغاء',
+gm:'صباح الخير', ga:'مساء الخير', ge:'مساء الخير',
+ctaList:'أعلن عن خردة', ctaListSub:'التقط صورة واحصل على عروض من مشترين موثّقين',
+yourListings:'إعلاناتك', noListings:'لا توجد إعلانات بعد. أعلن عن خردتك الأولى ليتمكن المشترون الموثّقون من إرسال العروض فورًا.',
+noOffersYet:'لا عروض بعد', postedAgo:'نُشر {ago}', scheduled:'مجدول', pickupOn:'الاستلام {date}، {slot}',
+weighedB:'تم الوزن', weighedMeta:'{w} طن · بانتظار تأكيد المشتري', completed:'مكتمل', receiptReady:'{w} طن · الإيصال جاهز',
+removed:'محذوف', removedMeta:'أُزيل من موارد', aboutT:'حوالي {q} طن',
+guideTitle:'دليل الأسعار', dToday:'اليوم', dYest:'أمس', d2:'قبل يومين', jd:'{v} د.أ', perTon:'للطن',
+benchLine:'المؤشر العالمي: {usd} دولارًا للطن لخردة HMS 1&2 80:20 تسليم تركيا (المصدر: {src})، محوَّلًا بسعر 1 دولار = {rate} د.أ، مطروحًا منه خصم محلي مفترض {dl}–{dh}% للنقل والفرز وهامش المشتري.', teamSrc:'فريق موارد', withinG:'ضمن دليل الأسعار', belowG:'أقل من دليل الأسعار بنسبة {p}%', aboveG:'أعلى من دليل الأسعار بنسبة {p}%', worthAt:'قيمته حوالي {v} حسب دليل الأسعار', guideThatDay:'دليل الأسعار في {date}: {g} للطن', weighFar:'{w} طن يختلف كثيرًا عن تقدير الإعلان ({est}). تحقّق من الوحدة (طن أو كغ) قبل التأكيد.', weighForce:'استخدم {w} طن على أي حال', fixIt:'عدّله',
+sampleGuide:'سعر تجريبي · يحدّثه فريق موارد يوميًا', teamGuide:'نشره فريق موارد', noGuideDay:'لم يُنشر دليل لهذا اليوم.',
+nextPickup:'الاستلام القادم', noPickup:'لا يوجد استلام مجدول. اقبل عرضًا لحجز موعد.',
+backHome:'العودة إلى الرئيسية', backListings:'العودة إلى إعلاناتك', backPickup:'العودة إلى الاستلام',
+photos:'الصور', addPhoto:'أضف صورة', removePhoto:'إزالة', photoHint:'JPG أو JPEG أو PNG · حتى 6 صور · المضافة: {n}',
+photoBad:'يمكن إضافة ملفات JPG أو JPEG أو PNG فقط. تم تخطي: {names}', photoMax:'يمكنك إضافة 6 صور كحد أقصى.',
+material:'المادة', qty:'الكمية التقديرية', tonsUnit:'طن', qtyHint:'أرقام فقط، بالطن أو الكيلوغرام. يكفي التقدير، فالوزن الدقيق يُؤكَّد عند الاستلام.', unitL:'الوحدة', uT:'طن', uKg:'كغ', aboutKg:'حوالي {q} كغ', kgN:'{q} كغ',
+numWarn:'يمكن كتابة الأرقام فقط هنا، مثلًا 2.5', qtyErr:'أدخل الكمية التقديرية (أكثر من 0).',
+loc:'موقع الاستلام', locPh:'اسم الموقع والشارع', locErr:'أدخل موقع الاستلام.', area:'المنطقة',
+when:'وقت الاستلام المفضّل', pDate:'تاريخ الاستلام', pSlot:'فترة الاستلام', dateErr:'اختر تاريخ استلام من اليوم فصاعدًا.',
+formErr:'املأ الخانات المعلَّمة بالأحمر لنشر إعلانك.', post:'انشر الإعلان', nextTitle:'ماذا يحدث بعد ذلك',
+next1:'يرى المشترون الموثّقون إعلانك ويرسلون سعرًا للطن.', next2:'تختار العرض المناسب لك. تنتهي صلاحية العروض خلال 24 ساعة.',
+next3:'يستلم جامع شريك الحمولة ويزنها في موقعك.', next4:'يؤكد الطرفان الوزن وتحصل على إيصال.',
+posted:'إعلانك منشور الآن ويراه المشترون.', seeAsBuyer:'شاهده كمشترٍ',
+offersH:'العروض', guideToday:'دليل الأسعار ({date}): {g} للطن',
+waiting:'بانتظار العروض. يرى المشترون هذا الإعلان الآن.', waitingTip:'جرّب: افتح صفحة المشتري وأرسل عرضًا.', openBuyer:'افتح صفحة المشتري',
+verifiedLine:'موثّق · {city} · ★ {r} ({d} صفقة)', bestPrice:'أفضل سعر', estLine:'حوالي {v} مقابل {q} (تقدير)',
+expIn:'ينتهي خلال {h} ساعة', expired:'منتهي', details:'التفاصيل', accept:'قبول',
+buyerAbout:'{type} في {city} أتمّ {d} صفقة على موارد. يدفع بعد أن يؤكد الطرفان الوزن.',
+stAccepted:'مقبول', stDeclined:'غير مقبول', stWithdrawn:'مسحوب',
+removeListing:'احذف الإعلان', removeAsk:'حذف هذا الإعلان؟ لن يراه المشترون وستُغلق العروض المفتوحة.', removeYes:'احذف', keep:'أبقِه',
+expNote:'تنتهي صلاحية العروض خلال 24 ساعة. يُحسب المبلغ النهائي حسب الوزن المؤكَّد عند الاستلام.',
+accTitle:'تم قبول العرض', accSub:'سيدفع {buyer} {p} للطن مقابل {item}.',
+collector:'الجامع الشريك', collSub:'شريك موارد · بيك أب', call:'اتصال', message:'رسالة',
+callNote:'رقم تجريبي: 079 000 0000', msgLbl:'رسالة إلى {name}', msgPh:'مثلًا: الخردة عند البوابة الشمالية', send:'إرسال', msgSent:'أُرسلت {time}',
+progress:'تقدّم الصفقة', p1:'تم قبول العرض', p2:'تم تعيين الجامع', p3:'الاستلام والوزن', p4:'المشتري يؤكد الوزن', p5:'الدفع والإيصال',
+weighLbl:'الوزن من ميزان الجامع', scalePhoto:'صورة الميزان (اختيارية)', addScale:'أضف صورة', weighErr:'أدخل الوزن (أكثر من 0).',
+confirmWeight:'أكِّد الوزن', waitBuyer:'بانتظار تأكيد {buyer} لوزن {w} طن.', waitBuyerTip:'جرّب: افتح «عروضي» باسم {buyer} وأكِّد.', openMyOffers:'افتح عروضي',
+rcTitle:'الوزن والإيصال', weightRec:'الوزن المسجَّل عند الاستلام', recorded:'سُجّل عند الاستلام · {time}', both:'أكّد الطرفان',
+youSeller:'أنت (البائع)', buyerSide:'{buyer} (المشتري)', confirmedL:'تم التأكيد', receipt:'الإيصال',
+rMat:'المادة', rW:'الوزن المؤكَّد', rPrice:'السعر', rBuyer:'المشتري', amount:'المبلغ المستحق لك', paid:'تم إرسال الدفعة إلى حسابك (عرض تجريبي)',
+copyR:'انسخ الإيصال', copied:'تم نسخ الإيصال.', copyFail:'تعذّر النسخ. حدّد نص الإيصال وانسخه.', done:'تم', scaleImg:'صورة الميزان',
+receiptsTitle:'الإيصالات', noReceipts:'لا توجد إيصالات بعد. تظهر هنا عندما يؤكد المشتري الوزن.',
+findTitle:'ابحث عن خردة', searchPh:'ابحث عن مادة أو منطقة', search:'بحث', allMat:'كل المواد', allAreas:'كل المناطق',
+openN:'الإعلانات المفتوحة: {n}', noOpen:'لا توجد إعلانات بعد. عندما ينشر بائع خردة تظهر هنا فورًا.',
+noMatch:'لا توجد إعلانات تطابق هذه الفلاتر. جرّب مادة أو منطقة أخرى.', postAsSeller:'انشر إعلانًا كبائع',
+sellerLine:'البائع: {name} · موثّق', offersSoFar:'العروض حتى الآن: {n}', makeOffer:'قدّم عرضًا', changeOffer:'عدّل العرض', withdraw:'اسحب العرض',
+yourOffer:'عرضك: {p} للطن · {exp}', yourPrice:'سعرك (د.أ للطن)', egPrice:'مثلًا 180', priceErr:'أدخل سعرًا أكبر من 0.', sendOffer:'أرسل العرض',
+offerSent:'تم إرسال العرض إلى {name}. يبقى مفتوحًا لمدة 24 ساعة.',
+myTitle:'عروضي', secAction:'يحتاج إلى إجراء منك', secPickups:'مقبولة · مواعيد الاستلام', secOpen:'عروض مفتوحة', secDone:'مكتملة', secClosed:'مغلقة',
+noMyOffers:'لم ترسل أي عروض بعد.', confirmAsk:'سجّل الجامع {w} طن. أكِّد لإتمام الصفقة.', confirmBtn:'أكِّد {w} طن',
+youPay:'تدفع {v}', receiptNo:'إيصال {no}',
+teamTitle:'دليل الأسعار اليومي', teamSub:'أدخل المؤشر العالمي مرة واحدة يوميًا. يحوّله موارد إلى دليل محلي بالدينار ويظهر فورًا في كل الصفحات.',
+entry:'الإدخال · حديد / تسليح', date:'التاريخ', usdL:'المؤشر العالمي: خردة HMS 1&2 80:20 تسليم تركيا (دولار للطن)',
+usdHint:'استخدم آخر سعر يومي من تقرير لسوق الخردة (مثل BigMint أو SteelOrbis)، أو سعر إغلاق LME Steel Scrap CFR Turkey (Platts).',
+rateL:'سعر الصرف (دينار لكل دولار)', rateHint:'الدينار مربوط بالدولار، لذلك نادرًا ما يتغير هذا الرقم.',
+discL:'الخصم المحلي (%)', from:'من', to:'إلى', discHint:'يغطي النقل إلى المشتري والفرز وهامش المشتري. يبقى افتراضًا إلى أن تقارنه بما يدفعه المشترون في الأردن فعلًا.',
+teamErr:'تحقق من الأرقام: يجب أن تكون موجبة، وألا تكون قيمة «من» أكبر من «إلى».', publish:'انشر الدليل',
+publishedMsg:'تم النشر ليوم {date}: {g} للطن. يظهر الآن في لوحة البائع وصفحات العروض والمشتري.',
+preview:'ما يراه البائعون والمشترون', guideOn:'دليل الأسعار · {date}', benchShort:'المؤشر العالمي: {usd} دولارًا للطن (HMS 1&2 80:20، تسليم تركيا)',
+history:'الإدخالات الأخيرة', hDate:'التاريخ', hGlobal:'العالمي', hLocal:'الدليل المحلي', sampleTag:'تجريبي',
+nOffer:'قدّم {buyer} عرضًا بسعر {p} للطن على {item}', nConfirmed:'أكّد {buyer} وزن {w} طن. الإيصال {no} جاهز.', nNew:'إعلان جديد: {item} في {area}',
+nAccepted:'تم قبول عرضك على {item}. الاستلام {date}، {slot}.', nDeclined:'لم يُقبل عرضك على {item}.',
+nWeigh:'{item}: سُجّل {w} طن عند الاستلام. يرجى التأكيد.', nRemoved:'أزال البائع {item}.',
+justNow:'الآن', minAgo:'قبل {n} دقيقة', hAgo:'قبل {n} ساعة', dAgo:'قبل {n} يوم', am:'صباحًا', pm:'مساءً', tonsN:'{q} طن'
+}
+};
+
+Object.assign(T.en, {
+signIn:'Sign in', signInTitle:'Sign in to Mawared', account:'Account', signOut:'Sign out',
+claudeSigned:'You’re signed in with your Claude account. Create your Mawared account once to start.',
+acctName:'Your name', acctCompany:'Company or site name', acctCompanyPh:'For example: Khalda Tower site', acctRole:'I use Mawared to',
+roleSeller:'Sell scrap', roleBuyer:'Buy scrap', roleBoth:'Both', acctArea:'Main area', acctSave:'Create account', acctUpdate:'Save changes',
+nameErr:'Enter your name.', newAccount:'Your Mawared account is ready.', saved:'Changes saved.',
+demoTitle:'Choose a demo account', demoNote:'You’re not signed in to Claude on this page, so Mawared runs in demo mode and data stays in this browser. Open the link while signed in to Claude to use your own account and the shared marketplace.',
+acctTitle:'Your Mawared account', sharedOn:'Shared marketplace: everyone with access sees the same listings, offers and receipts.',
+demoOn:'Demo mode: data is saved in this browser only.', claudeOut:'You’re signed in through your Claude account. To sign out, sign out of Claude.',
+switchDemo:'Switch demo account', readOnly:'You can browse the marketplace but not post or send offers. Ask the owner for Contributor access.',
+quota:'The marketplace storage is full. Remove old listings to free space.', saveFail:'Couldn’t save. Check your connection and try again.',
+loading:'Loading the marketplace…', unreachable:'The shared marketplace can’t be reached right now. What you see may be out of date.',
+needSeller:'This account is set up for buying. To sell scrap, change “I use Mawared to” in your account.',
+needBuyer:'This account is set up for selling. To buy scrap, change “I use Mawared to” in your account.', openAccount:'Open account',
+verifiedB:'Verified', notVerified:'Not verified yet', dealsN:'completed deals: {n}', someone:'Someone',
+members:'Members', verify:'Verify', unverify:'Remove verification', teamOnly:'Only the owner and editors can publish the guide and verify members.',
+noMembers:'No one has created an account yet.', noGuide:'No market guide published yet.', photoUp:'Uploading photos…', photoUpFail:'A photo couldn’t be uploaded. Try again.',
+photoSmall:'Photos are saved at a smaller size for this account.', welcome:'Welcome back, {name}',
+sellerLine2:'Seller: {name}', tryBuyer:'Try it: switch to a buyer demo account and send an offer.', asBuyerBtn:'Use a buyer account',
+shareTip:'Share the link with buyers so they can send offers.', buyerConfirms:'{buyer} confirms the weight under My offers on their account.',
+practiceTitle:'Practice mode', practiceDesc:'Test the whole flow on your own: switch between a demo seller and demo buyers with one click. Practice data stays in this browser and never touches the shared marketplace.', practiceStart:'Start practice mode', practiceOnT:'Practice mode: demo accounts, saved in this browser only.', actingAs:'Acting as', practiceExit:'Exit practice mode', justTesting:'Just testing on your own?', ownListing:'This is your listing, so you can’t make an offer on it. Buyers see it here and send offers.', manageListing:'See offers on it', yourListingTag:'Your listing', roleS:'Seller', roleB:'Buyer', roleSB:'Seller and buyer', youTag:'you', signInFirst:'Sign in to continue.'
+});
+Object.assign(T.ar, {
+signIn:'تسجيل الدخول', signInTitle:'تسجيل الدخول إلى موارد', account:'الحساب', signOut:'تسجيل الخروج',
+claudeSigned:'أنت مسجّل الدخول بحساب Claude. أنشئ حسابك في موارد مرة واحدة للبدء.',
+acctName:'اسمك', acctCompany:'اسم الشركة أو الموقع', acctCompanyPh:'مثلًا: موقع برج خلدا', acctRole:'أستخدم موارد من أجل',
+roleSeller:'بيع الخردة', roleBuyer:'شراء الخردة', roleBoth:'الاثنين معًا', acctArea:'المنطقة الرئيسية', acctSave:'أنشئ الحساب', acctUpdate:'احفظ التغييرات',
+nameErr:'أدخل اسمك.', newAccount:'حسابك في موارد جاهز.', saved:'تم حفظ التغييرات.',
+demoTitle:'اختر حسابًا تجريبيًا', demoNote:'لست مسجّل الدخول إلى Claude في هذه الصفحة، لذلك يعمل موارد في الوضع التجريبي وتبقى البيانات في هذا المتصفح. افتح الرابط وأنت مسجّل الدخول إلى Claude لاستخدام حسابك والسوق المشتركة.',
+acctTitle:'حسابك في موارد', sharedOn:'سوق مشتركة: يرى كل من لديه وصول نفس الإعلانات والعروض والإيصالات.',
+demoOn:'وضع تجريبي: البيانات محفوظة في هذا المتصفح فقط.', claudeOut:'أنت مسجّل الدخول عبر حساب Claude. لتسجيل الخروج، سجّل الخروج من Claude.',
+switchDemo:'بدّل الحساب التجريبي', readOnly:'يمكنك تصفح السوق لكن لا يمكنك النشر أو إرسال العروض. اطلب من المالك صلاحية «مساهم».',
+quota:'مساحة تخزين السوق ممتلئة. احذف إعلانات قديمة لتوفير مساحة.', saveFail:'تعذّر الحفظ. تحقق من الاتصال وحاول مجددًا.',
+loading:'جارٍ تحميل السوق…', unreachable:'لا يمكن الوصول إلى السوق المشتركة الآن. قد يكون ما تراه غير محدّث.',
+needSeller:'هذا الحساب مُعدّ للشراء. لبيع الخردة، غيّر «أستخدم موارد من أجل» في حسابك.',
+needBuyer:'هذا الحساب مُعدّ للبيع. لشراء الخردة، غيّر «أستخدم موارد من أجل» في حسابك.', openAccount:'افتح الحساب',
+verifiedB:'موثّق', notVerified:'غير موثّق بعد', dealsN:'الصفقات المكتملة: {n}', someone:'مستخدم',
+members:'الأعضاء', verify:'وثّق', unverify:'ألغِ التوثيق', teamOnly:'يمكن للمالك والمحرّرين فقط نشر الدليل وتوثيق الأعضاء.',
+noMembers:'لم ينشئ أحد حسابًا بعد.', noGuide:'لم يُنشر دليل أسعار بعد.', photoUp:'جارٍ رفع الصور…', photoUpFail:'تعذّر رفع صورة. حاول مجددًا.',
+photoSmall:'تُحفظ الصور بحجم أصغر لهذا الحساب.', welcome:'أهلًا بعودتك، {name}',
+sellerLine2:'البائع: {name}', tryBuyer:'جرّب: بدّل إلى حساب مشترٍ تجريبي وأرسل عرضًا.', asBuyerBtn:'استخدم حساب مشترٍ',
+shareTip:'شارك الرابط مع المشترين ليرسلوا عروضهم.', buyerConfirms:'يؤكد {buyer} الوزن من «عروضي» في حسابه.',
+practiceTitle:'وضع التجربة', practiceDesc:'جرّب العملية كاملة بمفردك: بدّل بين بائع تجريبي ومشترين تجريبيين بنقرة واحدة. تبقى بيانات التجربة في هذا المتصفح ولا تؤثر على السوق المشتركة.', practiceStart:'ابدأ وضع التجربة', practiceOnT:'وضع التجربة: حسابات تجريبية محفوظة في هذا المتصفح فقط.', actingAs:'تتصرف باسم', practiceExit:'اخرج من وضع التجربة', justTesting:'تجرّب بمفردك؟', ownListing:'هذا إعلانك، لذلك لا يمكنك تقديم عرض عليه. يراه المشترون هنا ويرسلون عروضهم.', manageListing:'شاهد العروض عليه', yourListingTag:'إعلانك', roleS:'بائع', roleB:'مشترٍ', roleSB:'بائع ومشترٍ', youTag:'أنت', signInFirst:'سجّل الدخول للمتابعة.'
+});
+
+const KV1 = 'mawared-demo-v1', K = 'mawared-demo-v2', HOUR = 3600000, DAY = 86400000;
+const app = document.getElementById('app');
+const pad = n => String(n).padStart(2, '0');
+const isoD = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parseD = s => { const p = String(s || '').split('-').map(Number); return p.length === 3 && p[0] ? new Date(p[0], p[1] - 1, p[2]) : null; };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = (s, p) => String(s).replace(/\{(\w+)\}/g, (m, k) => (p && p[k] != null ? p[k] : m));
+const AD = { '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9', '٫': '.', ',': '.' };
+const cleanNum = raw => { let s = String(raw).replace(/[٠-٩٫,]/g, c => AD[c]).replace(/[^0-9.]/g, ''); const i = s.indexOf('.'); if (i > -1) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, ''); return s.slice(0, 8); };
+const badNum = raw => /[^0-9.٠-٩٫,]/.test(raw);
+const num = v => String(+(+v).toFixed(2));
+const FEE_RATE = 0.02; /* Mawared fee: 2% of the scrap price, paid by the buyer and billed monthly */
+const money = v => (Math.round(v * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+const MAT = { steel: { en: 'Steel / rebar', ar: 'حديد / تسليح' }, metal: { en: 'Other metal', ar: 'معادن أخرى' }, wood: { en: 'Wood / formwork', ar: 'خشب / طوبار' }, other: { en: 'Other', ar: 'أخرى' } };
+const AREA = { amman: { en: 'Amman', ar: 'عمّان' }, zarqa: { en: 'Zarqa', ar: 'الزرقاء' }, irbid: { en: 'Irbid', ar: 'إربد' }, aqaba: { en: 'Aqaba', ar: 'العقبة' }, sahab: { en: 'Sahab', ar: 'سحاب' }, other: { en: 'Other area', ar: 'منطقة أخرى' } };
+const SLOT = { s1: { en: '8–10 am', ar: '8–10 صباحًا' }, s2: { en: '9–11 am', ar: '9–11 صباحًا' }, s3: { en: '11 am–1 pm', ar: '11 صباحًا–1 ظهرًا' }, s4: { en: '1–3 pm', ar: '1–3 مساءً' }, s5: { en: '3–5 pm', ar: '3–5 مساءً' } };
+const DEMO = {
+  'demo-omar': { name: { en: 'Eng. Omar', ar: 'م. عمر' }, company: { en: 'Khalda Tower site', ar: 'موقع برج خلدا' }, role: 'seller', area: 'amman' },
+  'demo-fa': { name: { en: 'Factory A', ar: 'المصنع أ' }, company: { en: 'Factory A · Steel factory', ar: 'المصنع أ · مصنع حديد' }, role: 'buyer', area: 'zarqa' },
+  'demo-rb': { name: { en: 'Recycler B', ar: 'شركة التدوير ب' }, company: { en: 'Recycler B · Metal recycler', ar: 'شركة التدوير ب · إعادة تدوير معادن' }, role: 'buyer', area: 'sahab' },
+  'demo-dc': { name: { en: 'Dealer C', ar: 'التاجر ج' }, company: { en: 'Dealer C · Scrap dealer', ar: 'التاجر ج · تاجر خردة' }, role: 'buyer', area: 'amman' }
+};
+const COLLECTOR = { en: 'Abu Ahmad', ar: 'أبو أحمد' };
+const WD = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ar: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'] };
+const MO = { en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], ar: ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'] };
+const REAL_GUIDE = [
+  { date: '2026-12-05', usd: 399, rate: 0.709, dl: 34, dh: 41, src: 'BigMint' },
+  { date: '2026-12-01', usd: 403, rate: 0.709, dl: 34, dh: 41, src: 'BigMint' },
+  { date: '2026-11-27', usd: 401, rate: 0.709, dl: 34, dh: 41, src: 'Kalkine' },
+  { date: '2026-11-26', usd: 401.5, rate: 0.709, dl: 34, dh: 41, src: 'BigMint' }
+];
+
+/* ---------- local (demo) storage ---------- */
+function freshLocal(lang) { return { v: 2, lang: lang || 'en', user: null, listings: [], offers: [], ratings: [], guide: REAL_GUIDE.map(g => Object.assign({}, g)), verified: { 'demo-fa': 1, 'demo-rb': 1, 'demo-dc': 1 }, seen: { seller: 0, buyer: 0 } }; }
+function loadLocal() {
+  try { const r = localStorage.getItem(K); if (r) { const o = JSON.parse(r); if (o && o.v === 2) { if (!Array.isArray(o.ratings)) o.ratings = []; return o; } }
+    const old = localStorage.getItem(KV1); if (old) { const o = JSON.parse(old); return freshLocal(o && o.lang); } } catch (e) {}
+  return freshLocal();
+}
+let P = loadLocal(), photosNote = false;
+function saveLocal() {
+  if (MODE !== 'local') { try { localStorage.setItem(K, JSON.stringify(Object.assign({}, P, { lang: S.lang }))); } catch (e) {} return; }
+  P.lang = S.lang; P.listings = S.listings; P.offers = S.offers; P.ratings = S.ratings; P.guide = S.guide; P.verified = S.verified; P.seen = S.seen; P.user = ME;
+  try { localStorage.setItem(K, JSON.stringify(P)); photosNote = false; }
+  catch (e) { try { const c = JSON.parse(JSON.stringify(P)); c.listings.forEach(l => { l.photos = []; l.scale = null; }); localStorage.setItem(K, JSON.stringify(c)); photosNote = true; } catch (e2) {} }
+}
+
+/* ---------- live state ---------- */
+let SHARED = null, unsubs = [];
+let MODE = 'local', DB = null, USER = null, ASSETS = null, CAN_EDIT = true, READ_ONLY = false, loading = false, unreachable = false, meName = '';
+/* owner can preview the site exactly as a normal seller or buyer sees it */
+let AS_USER = false; try { AS_USER = localStorage.getItem('mawared-as-user') === '1'; } catch (e) {}
+const OWNER = () => (SHARED ? !!SHARED.canEdit : true);
+const S = { lang: P.lang, listings: P.listings, offers: P.offers, ratings: P.ratings || [], profiles: Object.assign({}, DEMO), verified: P.verified, guide: P.guide, seen: P.seen };
+let ME = P.user && DEMO[P.user] ? P.user : null;
+
+const t = (k, p) => { const v = (T[S.lang] && T[S.lang][k]) || T.en[k] || k; return p ? fmt(v, p) : v; };
+const lb = o => (o ? o[S.lang] || o.en : '');
+const txt = v => (v && typeof v === 'object' ? lb(v) : (v || ''));
+const jd = v => t('jd', { v: v });
+const nOffers = n => S.lang === 'ar' ? (n === 1 ? 'عرض واحد' : n === 2 ? 'عرضان' : n <= 10 ? n + ' عروض' : n + ' عرضًا') : (n === 1 ? '1 offer' : n + ' offers');
+const fdate = iso => { const d = parseD(iso); return d ? WD[S.lang][d.getDay()] + ' ' + d.getDate() + ' ' + MO[S.lang][d.getMonth()] : ''; };
+const sdate = iso => { const d = parseD(iso); return d ? d.getDate() + ' ' + MO[S.lang][d.getMonth()] : ''; };
+const ftime = ms => { const d = new Date(ms); let h = d.getHours(); const ap = h < 12 ? t('am') : t('pm'); h = h % 12 || 12; return h + ':' + pad(d.getMinutes()) + ' ' + ap; };
+const fday = ms => { const d = new Date(ms); return d.getDate() + ' ' + MO[S.lang][d.getMonth()] + ' ' + d.getFullYear(); };
+const ago = ms => { const m = Math.floor((Date.now() - ms) / 60000); if (m < 1) return t('justNow'); if (m < 60) return t('minAgo', { n: m }); if (m < 1440) return t('hAgo', { n: Math.floor(m / 60) }); return t('dAgo', { n: Math.floor(m / 1440) }); };
+const fresh = ms => Date.now() - ms < 8000;
+const tonsOf = l => (l.unit === 'kg' ? l.qty / 1000 : l.qty);
+const qtyText = l => t(l.unit === 'kg' ? 'kgN' : 'tonsN', { q: num(l.qty) });
+const itemName = l => lb(MAT[l.mat]) + ' · ' + t(l.unit === 'kg' ? 'aboutKg' : 'aboutT', { q: num(l.qty) });
+const L = id => S.listings.find(l => l.id === id);
+const O = id => S.offers.find(o => o.id === id);
+const prof = uid => S.profiles[uid];
+const me = () => (ME ? prof(ME) : null);
+const signedIn = () => !!me();
+const canSell = () => { const p = me(); return !!p && (p.role === 'seller' || p.role === 'both'); };
+const canBuy = () => { const p = me(); return !!p && (p.role === 'buyer' || p.role === 'both'); };
+const disp = uid => { const p = prof(uid); return p ? txt(p.name) || t('someone') : t('someone'); };
+const initials = s => String(s || '?').trim().split(/\s+/).slice(0, 2).map(w => w.replace(/^(Eng\.|م\.)$/, '')).filter(Boolean).map(w => w[0]).join('').toUpperCase() || '?';
+const isVer = uid => !!S.verified[uid];
+const deals = uid => S.listings.filter(l => l.status === 'done' && (l.buyer === uid || l.seller === uid)).length;
+/* two-way ratings after each completed deal (tester T5) */
+const rOf = uid => { const rs = (S.ratings || []).filter(r => r.to === uid && r.stars >= 1 && r.stars <= 5); return rs.length ? { avg: rs.reduce((a, r) => a + r.stars, 0) / rs.length, n: rs.length } : null; };
+const rText = uid => { const r = rOf(uid); return r ? `<span class="rate">★ ${r.avg.toFixed(1)}</span> (${r.n === 1 ? t('rating1') : t('ratingsN', { n: r.n })})` : t('noRatings'); };
+const myRating = lid => (S.ratings || []).find(r => r.lid === lid && r.from === ME);
+function rateBox(l, other) { const mine = myRating(l.id), nm = esc(disp(other));
+  if (mine) return `<p class="hint" role="status">${t('youRated', { name: nm, s: mine.stars })}</p>`;
+  return `<div class="stack g8"><p style="font-weight:600">${t('rateAsk', { name: nm })}</p><div class="btns" style="gap:6px" role="group">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="opt pill" style="min-width:52px" data-act="rate" data-id="${esc(l.id)}" data-s="${n}" aria-label="${t('starsN', { n: n })}">${n} ★</button>`).join('')}</div></div>`; }
+const isExpired = o => o.status === 'open' && Date.now() - (o.updated || o.created) > DAY;
+const openOffers = lid => S.offers.filter(o => o.lid === lid && o.status === 'open' && !isExpired(o));
+const expLabel = o => { const left = DAY - (Date.now() - (o.updated || o.created)); return left <= 0 ? t('expired') : t('expIn', { h: Math.max(1, Math.ceil(left / HOUR)) }); };
+const gSorted = () => S.guide.slice().sort((a, b) => (a.date < b.date ? 1 : -1));
+const gLatest = () => gSorted()[0];
+const gAt = iso => gSorted().find(g => g.date <= iso) || gLatest();
+const gBounds = g => { const j = g.usd * g.rate; return [Math.round(j * (1 - g.dh / 100)), Math.round(j * (1 - g.dl / 100))]; };
+const gRange = g => { const b = gBounds(g); return b[0] + '–' + b[1]; };
+const gMid = g => { const b = gBounds(g); return Math.round((b[0] + b[1]) / 2); };
+const srcName = g => (g.src ? g.src : t('teamSrc'));
+function vsGuide(price) { const g = gLatest(); if (!g || !(price > 0)) return ''; const b = gBounds(g);
+  if (price < b[0]) return `<span class="badge b-amber">${t('belowG', { p: Math.round((b[0] - price) / b[0] * 100) })}</span>`;
+  if (price > b[1]) return `<span class="badge b-blue">${t('aboveG', { p: Math.round((price - b[1]) / b[1] * 100) })}</span>`;
+  return `<span class="badge b-tint">${t('withinG')}</span>`; }
+function worth(l) { const g = gLatest(); if (l.mat !== 'steel' || !g) return ''; const b = gBounds(g), tn = tonsOf(l);
+  return t('worthAt', { v: jd(Math.round(tn * b[0]).toLocaleString('en-US') + '–' + Math.round(tn * b[1]).toLocaleString('en-US')) }); }
+const safeUrl = u => (typeof u === 'string' && (u.indexOf('data:image/') === 0 || u.indexOf('/_blob/') === 0 || u.indexOf('https://') === 0 || u.indexOf('blob:') === 0) ? u : '');
+
+const svg = (d, s, cls) => `<svg width="${s || 20}" height="${s || 20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${cls ? ` class="${cls}"` : ''}>${d}</svg>`;
+const I = {
+  logo: s => svg('<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/>', s || 26),
+  chev: () => svg('<path d="m9 18 6-6-6-6"/>', 22, 'flip'), back: () => svg('<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>', 18, 'flip'),
+  shield: s => svg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>', s || 16),
+  scale: s => svg('<path d="M12 3v18"/><path d="M7 21h10"/><path d="M3 7h18"/><path d="m6 7-3 7c.9.7 1.9 1 3 1s2.1-.3 3-1z"/><path d="m18 7-3 7c.9.7 1.9 1 3 1s2.1-.3 3-1z"/>', s || 22),
+  doc: s => svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/>', s || 22),
+  plus: () => svg('<path d="M12 5v14M5 12h14"/>', 28), img: s => svg('<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>', s || 24),
+  cam: () => svg('<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>', 26),
+  cal: () => svg('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>', 18), pin: () => svg('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>', 18),
+  truck: () => svg('<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>', 26),
+  phone: () => svg('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>', 18),
+  msg: () => svg('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', 18), check: s => svg('<path d="M20 6 9 17l-5-5"/>', s || 16),
+  x: () => svg('<path d="M18 6 6 18M6 6l12 12"/>', 14), bell: () => svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>', 20),
+  trend: () => svg('<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>', 18), search: () => svg('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>', 20),
+  build: () => svg('<path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/>', 26), factory: () => svg('<path d="M2 20h20"/><path d="M4 20V10l5 3v-3l5 3V6h6v14"/>', 26),
+  user: () => svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', 20)
+};
+
+/* page-only state */
+let menuOpen = false, menuSeen = 0, menuEvents = [], flash = null, flashView = null, resetAsk = false, guideDay = 0, openDetails = null, removeAsk = false, showCall = false, showMsg = false;
+let offerFor = null, offerPrice = '', offerErr = false, q = '', fMat = 'all', fArea = 'all', weightDraft = '', weightUnit = 't', scaleDraft = null, weighTried = false, weighWarn = false, copied = '', team = null, teamMsg = '';
+let acct = null, acctTried = false, acctMsg = '', busy = false, pendingRender = false;
+let draft = newDraft();
+function newDraft() { const p = me(); return { photos: [], mat: 'steel', qty: '', unit: 't', loc: p ? [txt(p.company), lb(AREA[p.area])].filter(Boolean).join(S.lang === 'ar' ? '، ' : ', ') : '', area: (p && p.area) || 'amman', date: isoD(addDays(new Date(), 1)), slot: 's2', tried: false, photoErr: '', uploading: 0 }; }
+
+/* ---------- writing data (local or shared) ---------- */
+function fail(e) {
+  const c = e && e.code; flash = { text: c === 'invalid_argument' ? t('readOnly') : c === 'quota_exceeded' ? t('quota') : t('saveFail') }; flashView = curView();
+  if (c === 'invalid_argument') READ_ONLY = true; render(false); return false;
+}
+async function put(coll, id, data) { if (MODE === 'local') { saveLocal(); return true; } try { const d = Object.assign({}, data); delete d.id; await DB.collection(coll).doc(id).set(d); return true; } catch (e) { return fail(e); } }
+async function patch(coll, id, data) { if (MODE === 'local') { saveLocal(); return true; } try { await DB.collection(coll).doc(id).update(data); return true; } catch (e) { return fail(e); } }
+async function drop(coll, id) { if (MODE === 'local') { saveLocal(); return true; } try { await DB.collection(coll).doc(id).delete(); return true; } catch (e) { return fail(e); } }
+function setL(id, data) { const l = L(id); if (l) Object.assign(l, data); return patch('listings', id, data); }
+function setO(id, data) { const o = O(id); if (o) Object.assign(o, data); return patch('offers', id, data); }
+function guard() { if (READ_ONLY) { flash = { text: t('readOnly') }; flashView = curView(); render(false); return false; } return true; }
+
+async function postListing() {
+  const d = draft, now = Date.now();
+  const l = { id: newId('L'), seller: ME, mat: d.mat, qty: +d.qty, unit: d.unit, loc: d.loc.trim().slice(0, 140), area: d.area, date: d.date, slot: d.slot, photos: d.photos.map(p => p.remote || p.url).filter(Boolean), status: 'open', created: now, msgs: [] };
+  S.listings.unshift(l); const ok = await put('listings', l.id, l); return ok ? l : null;
+}
+async function sendOffer(lid, price) {
+  const l = L(lid); if (!l || l.status !== 'open') return; const now = Date.now();
+  const o = S.offers.find(x => x.lid === lid && x.buyer === ME && x.status === 'open');
+  if (o) return setO(o.id, { price: price, updated: now, created: now });
+  const n = { id: newId('O'), lid: lid, seller: l.seller, buyer: ME, price: price, created: now, updated: now, status: 'open' };
+  S.offers.push(n); return put('offers', n.id, n);
+}
+async function acceptOffer(oid) {
+  const o = O(oid), l = o && L(o.lid); if (!l || l.status !== 'open' || o.status !== 'open' || isExpired(o)) return false; const now = Date.now();
+  if (!(await setO(oid, { status: 'accepted', updated: now }))) return false;
+  await setL(l.id, { status: 'accepted', acceptedOffer: oid, buyer: o.buyer, acceptedAt: now });
+  for (const x of S.offers.filter(x => x.lid === l.id && x.id !== oid && x.status === 'open')) await setO(x.id, { status: 'declined', updated: now });
+  return true;
+}
+async function removeListing(lid) { const l = L(lid); if (!l || l.status !== 'open') return; const now = Date.now(); await setL(lid, { status: 'removed', removedAt: now });
+  for (const x of S.offers.filter(x => x.lid === lid && x.status === 'open')) await setO(x.id, { status: 'declined', updated: now }); }
+const recordWeight = (lid, w, scale) => setL(lid, { weight: w, scale: scale || null, weighedAt: Date.now(), status: 'weighed' });
+const buyerConfirm = lid => setL(lid, { status: 'done', doneAt: Date.now(), receiptNo: 'MW-' + String(Date.now()).slice(-6) });
+function markSeen(role) { S.seen = Object.assign({}, S.seen, { [role]: Date.now() }); if (MODE === 'local') saveLocal(); else DB.doc('data/users/' + ME + '/state').set({ seen: S.seen }).catch(() => {}); }
+
+/* ---------- photos ---------- */
+function okType(f) { return /^image\/(jpeg|png)$/.test(f.type) || /\.(jpe?g|png)$/i.test(f.name); }
+function shrink(file, max, qual) {
+  return new Promise((res, rej) => { const fr = new FileReader(); fr.onerror = rej; fr.onload = () => { const img = new Image(); img.onerror = rej;
+    img.onload = () => { const s = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * s)); c.height = Math.max(1, Math.round(img.height * s));
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      const url = c.toDataURL('image/jpeg', qual); c.toBlob(b => res({ url: url, blob: b }), 'image/jpeg', qual); };
+    img.src = fr.result; }; fr.readAsDataURL(file); });
+}
+async function preparePhoto(file) {
+  if (MODE === 'shared' && ASSETS) { const p = await shrink(file, 1200, 0.78); try { const r = await ASSETS.upload(p.blob); return { url: p.url, remote: r.url || ('/_blob/' + r.id) }; } catch (e) { return null; } }
+  if (MODE === 'shared') { const p = await shrink(file, 480, 0.6); return { url: p.url }; }
+  const p = await shrink(file, 900, 0.72); return { url: p.url };
+}
+const maxPhotos = () => (MODE === 'shared' && !ASSETS ? 3 : 6);
+
+/* ---------- notifications ---------- */
+function events(role) {
+  const ev = []; if (!ME) return ev;
+  if (role === 'seller') {
+    S.offers.forEach(o => { const l = L(o.lid); if (l && l.seller === ME && o.status === 'open' && !isExpired(o)) ev.push({ ts: o.updated || o.created, text: t('nOffer', { buyer: disp(o.buyer), p: jd(num(o.price)), item: itemName(l) }), to: 'listing', id: l.id }); });
+    S.listings.forEach(l => { if (l.seller === ME && l.status === 'done') ev.push({ ts: l.doneAt, text: t('nConfirmed', { buyer: disp(l.buyer), w: num(l.weight), no: l.receiptNo }), to: 'receipt', id: l.id }); });
+  } else {
+    S.listings.forEach(l => { if (l.seller !== ME && l.status === 'open') ev.push({ ts: l.created, text: t('nNew', { item: itemName(l), area: lb(AREA[l.area]) }), to: 'buyer' });
+      if (l.buyer === ME && l.status === 'weighed') ev.push({ ts: l.weighedAt, text: t('nWeigh', { item: itemName(l), w: num(l.weight) }), to: 'my-offers' }); });
+    S.offers.forEach(o => { if (o.buyer !== ME) return; const l = L(o.lid); if (!l) return;
+      if (o.status === 'accepted') ev.push({ ts: o.updated, text: t('nAccepted', { item: itemName(l), date: fdate(l.date), slot: lb(SLOT[l.slot]) }), to: 'my-offers' });
+      if (o.status === 'declined') ev.push({ ts: o.updated, text: t(l.status === 'removed' ? 'nRemoved' : 'nDeclined', { item: itemName(l) }), to: 'my-offers' }); });
+  }
+  return ev.filter(e => e.ts).sort((a, b) => b.ts - a.ts).slice(0, 20);
+}
+
+/* ---------- shared pieces ---------- */
+const SELLER_V = ['seller', 'list-scrap', 'listing', 'pickup', 'receipt', 'receipts'], BUYER_V = ['buyer', 'my-offers'];
+function header(area) {
+  const h = curView(), cur = n => (h === n ? ' aria-current="page"' : ''), p = me();
+  let nav = '', role = null;
+  if (area === 'public' || area === 'account') nav = `<button type="button" data-act="how">${t('navHow')}</button><a href="#seller">${t('navSellers')}</a><a href="#buyer">${t('navBuyers')}</a>`;
+  if (area === 'seller') { role = 'seller'; nav = `<a href="#seller"${cur('seller')}>${t('navHome')}</a><a href="#list-scrap"${cur('list-scrap')}>${t('navList')}</a><a href="#receipts"${cur('receipts')}>${t('navReceipts')}</a>${canBuy() ? `<a href="#buyer">${t('navToBuyer')}</a>` : ''}`; }
+  if (area === 'buyer') { role = 'buyer'; nav = `<a href="#buyer"${cur('buyer')}>${t('navFind')}</a><a href="#my-offers"${cur('my-offers')}>${t('navMyOffers')}</a>${canSell() ? `<a href="#seller">${t('navToSeller')}</a>` : ''}`; }
+  if (area === 'team') nav = `<a href="#home">${t('navBack')}</a>`;
+  let bell = '';
+  if (role && signedIn()) {
+    const ev = events(role), seen = menuOpen ? menuSeen : (S.seen[role] || 0), unseen = ev.filter(e => e.ts > (S.seen[role] || 0)).length;
+    bell = `<button type="button" class="bell" data-act="bell" data-id="${role}" aria-expanded="${menuOpen}" aria-label="${t('notifs')}${unseen ? ' (' + unseen + ')' : ''}">${I.bell()}${unseen ? `<span class="dot">${unseen}</span>` : ''}</button>`;
+    if (menuOpen) { menuEvents = ev; bell += `<div class="menu" role="region" aria-label="${t('notifs')}"><p style="padding:6px 10px 8px;font-weight:700">${t('notifs')}</p>${ev.length ? ev.map((e, i) => `<button type="button" class="it${e.ts > seen ? ' new' : ''}" data-act="evt" data-id="${i}">${esc(e.text)}<small>${ago(e.ts)}</small></button>`).join('') : `<p class="hint" style="padding:10px 12px">${t('noNotifs')}</p>`}</div>`; }
+  }
+  const chip = area === 'team' ? `<span class="badge b-amber">${t('teamTools')}</span>` : p
+    ? `<a href="#account" class="chip" style="text-decoration:none;color:var(--ink)" aria-label="${t('account')}"><span class="av">${esc(initials(txt(p.name)))}</span><span class="stack"><strong>${esc(txt(p.name))}</strong><span class="muted">${p.role === 'both' ? t('roleSB') : p.role === 'buyer' ? t('roleB') : t('roleS')}</span></span></a>`
+    : `<a class="btn sm pri pill" href="#sign-in">${I.user()}${t('signIn')}</a>`;
+  return `<header class="top"><div class="wrap"><a class="logo" href="#home">${I.logo()}${t('brand')}</a><nav class="nav" aria-label="Main">${nav}</nav><div class="tools"><button type="button" class="btn sm pill" data-act="lang" lang="${S.lang === 'en' ? 'ar' : 'en'}">${S.lang === 'en' ? 'العربية' : 'English'}</button>${bell}${chip}</div></div></header>`;
+}
+function footer() {
+  const mode = MODE === 'shared' ? t('sharedOn') : (photosNote ? `<span class="err">${t('footPhotos')}</span>` : SHARED ? t('practiceOnT') : t('demoOn'));
+  return `<footer class="foot"><div class="wrap"><span>${t('footCopy')}${OWNER() ? (AS_USER ? ` · <button type="button" class="lnk" data-act="asOwner">${t('asOwner')}</button>` : ` · <a href="#team">${t('footTeam')}</a> · <button type="button" class="lnk" data-act="asUser">${t('asUser')}</button>`) : ''}</span><span class="btns" style="align-items:center"><span>${mode}</span>${SHARED && MODE === 'shared' ? `<button type="button" class="btn sm" data-act="practiceOn">${t('practiceTitle')}</button>` : ''}${MODE === 'local' ? (resetAsk ? `<span>${t('resetAsk')}</span><button type="button" class="btn sm" data-act="resetNo">${t('cancel')}</button><button type="button" class="btn sm pri" data-act="resetYes">${t('resetYes')}</button>` : `<button type="button" class="btn sm" data-act="reset">${t('reset')}</button>`) : ''}</span></div></footer>`;
+}
+function practiceBar() {
+  if (MODE !== 'local' || (!SHARED && !ME)) return '';
+  const opts = (ME ? '' : `<option value="">—</option>`) + Object.keys(DEMO).map(id => `<option value="${id}"${id === ME ? ' selected' : ''}>${txt(DEMO[id].name)} · ${DEMO[id].role === 'buyer' ? t('roleB') : t('roleS')}</option>`).join('');
+  return `<div class="practice"><div class="wrap"><strong>${SHARED ? t('practiceOnT') : t('demoOn')}</strong><span class="btns" style="align-items:center"><label for="actAs">${t('actingAs')}</label><select id="actAs" data-c="demoUser" style="width:auto;min-height:44px">${opts}</select>${SHARED ? `<button type="button" class="btn sm" data-act="practiceOff">${t('practiceExit')}</button>` : ''}</span></div></div>`;
+}
+const practiceCard = () => (SHARED && MODE === 'shared' ? `<section class="card stack g12"><h2>${t('practiceTitle')}</h2><p class="muted">${t('practiceDesc')}</p><button type="button" class="btn out" style="align-self:flex-start" data-act="practiceOn">${t('practiceStart')}</button></section>` : '');
+const backLink = (to, label) => `<a href="#${to}" style="align-self:flex-start;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:none">${I.back()}${label}</a>`;
+const banners = () => (loading && MODE === 'shared' && !unreachable ? `<p class="hint" role="status">${t('loading')}</p>` : '') + (unreachable ? `<p class="flash" style="background:var(--amber-bg);color:var(--amber)" role="status">${t('unreachable')}</p>` : '') + (READ_ONLY ? `<p class="flash" style="background:var(--amber-bg);color:var(--amber)">${t('readOnly')}</p>` : '');
+const flashBox = () => banners() + (flash ? `<div class="flash" role="status"><span>${esc(flash.text)}</span>${flash.to ? `<a class="btn sm" href="#${flash.to}">${esc(flash.label)}</a>` : ''}</div>` : '');
+const thumb = (l, lg) => { const u = safeUrl(l.photos && l.photos[0]); return `<span class="thumb${lg ? ' lg' : ''}">${u ? `<img src="${esc(u)}" alt="">` : I.img()}</span>`; };
+const verBadge = uid => (isVer(uid) ? `<span style="display:inline-flex;gap:4px;align-items:center;color:var(--green);font-weight:600">${I.shield()}${t('verifiedB')}</span>` : `<span>${t('notVerified')}</span>`);
+const buyerLine = uid => { const p = prof(uid) || {}; return `${verBadge(uid)} · ${lb(AREA[p.area]) || ''} · ${t('dealsN', { n: deals(uid) })} · ${rText(uid)}`; };
+
+function lstat(l) {
+  const n = openOffers(l.id).length;
+  if (l.status === 'open') return { to: 'listing', badge: n ? `<span class="badge b-green">${nOffers(n)}</span>` : `<span class="badge b-grey">${t('noOffersYet')}</span>`, meta: t('postedAgo', { ago: ago(l.created) }) };
+  if (l.status === 'accepted') return { to: 'pickup', badge: `<span class="badge b-amber">${t('scheduled')}</span>`, meta: t('pickupOn', { date: fdate(l.date), slot: lb(SLOT[l.slot]) }) };
+  if (l.status === 'weighed') return { to: 'pickup', badge: `<span class="badge b-amber">${t('weighedB')}</span>`, meta: t('weighedMeta', { w: num(l.weight) }) };
+  if (l.status === 'done') return { to: 'receipt', badge: `<span class="badge b-blue">${t('completed')}</span>`, meta: t('receiptReady', { w: num(l.weight) }) };
+  return { to: null, badge: `<span class="badge b-grey">${t('removed')}</span>`, meta: t('removedMeta') };
+}
+function guideCard() {
+  const list = gSorted().slice(0, 3);
+  if (!list.length) return `<section class="card stack g8"><h2 style="display:flex;gap:8px;align-items:center;font-size:15px;color:var(--green)">${I.trend()}${t('guideTitle')}</h2><p class="hint">${t('noGuide')}</p></section>`;
+  const i = Math.min(guideDay, list.length - 1), g = list[i];
+  const btn = (x, k) => `<button type="button" class="opt pill" style="flex:1;padding:0 8px;font-size:13px" aria-pressed="${i === k}" data-act="gday" data-id="${k}">${sdate(x.date)}</button>`;
+  return `<section class="card stack g8" aria-labelledby="gT"><h2 id="gT" style="display:flex;gap:8px;align-items:center;font-size:15px;color:var(--green)">${I.trend()}${t('guideTitle')}</h2>
+  <div class="btns" style="gap:6px;flex-wrap:nowrap" role="group" aria-label="${t('guideTitle')}">${list.map(btn).join('')}</div>
+  <p class="hint" style="margin-top:4px">${fdate(g.date)} · ${lb(MAT.steel)}</p><p style="font-weight:600;font-size:14px">${t('globalNow', { usd: num(g.usd) })} <span class="hint">· ${t('updatedOn', { date: sdate(g.date) })}</span></p>
+  <p class="price">${jd(gRange(g))} <small>${t('perTon')}</small></p><p class="hint" style="font-size:13px">${t('benchLine', { usd: num(g.usd), src: esc(srcName(g)), rate: String(+g.rate), dl: num(g.dl), dh: num(g.dh) })}</p></section>`;
+}
+function calcBox(l, price) { if (!l || !(price > 0)) return ''; const tn = tonsOf(l), s = price * tn, f = FEE_RATE * s;
+  return `<div class="calc stack g4"><p style="font-weight:700">${t('calcTitle')}</p><div class="sb"><span>${t('calcScrap', { q: qtyText(l), p: jd(num(price)) })}</span><span>${jd(money(s))}</span></div><div class="sb"><span>${t('calcFee', { r: num(FEE_RATE * 100) })}</span><span>${jd(money(f))}</span></div><div class="sb" style="font-weight:700;border-top:1px solid var(--line);padding-top:6px"><span>${t('calcTotal')}</span><span>${jd(money(s + f))}</span></div><p class="hint">${t('calcNote')}</p></div>`; }
+/* global benchmark shown at the top of the seller and buyer pages (tester T4) */
+function globalStrip() { const g = gLatest(); if (!g) return '';
+  return `<p class="flash" style="font-weight:500">${I.trend()}<span><strong>${t('globalNow', { usd: num(g.usd) })}</strong> · ${t('updatedOn', { date: sdate(g.date) })} · ${t('localGuide', { g: jd(gRange(g)) })} ${t('perTon')}</span></p>`; }
+const gateMsg = (k) => ({ area: 'account', html: `<div class="wrap"><div class="empty"><p>${t(k)}</p><a class="btn pri" href="#account">${t('openAccount')}</a></div></div>` });
+
+/* ---------- views ---------- */
+const V = {};
+V.home = () => {
+  const g = gLatest(), open = S.listings.filter(l => l.status === 'open').length;
+  const tr = (ic, k) => `<li>${ic}<span>${t(k)}</span></li>`;
+  return { area: 'public', flush: true, html: `<section class="hero"><div class="wrap">
+  <div class="stack g20" style="flex:1 1 420px">
+    <p class="eyebrow">${t('eyebrow')}</p><h1>${t('heroTitle')}</h1><p class="lead">${t('heroSub')}</p>
+    <ul class="trust">${tr(I.shield(22), 'trust1')}${tr(I.scale(), 'trust2')}${tr(I.doc(), 'trust3')}</ul>
+    <p class="live">${I.trend()}<span>${t('liveLine', { g: g ? jd(gRange(g)) : '—', date: g ? sdate(g.date) : '', n: open })}</span></p>
+  </div>
+  <div class="card roles stack g16"><h2>${signedIn() ? esc(t('welcome', { name: txt(me().name) })) : t('howUse')}</h2>
+    <a class="role sel" href="#seller"><span class="ic">${I.build()}</span><span class="stack grow"><strong style="font-size:18px">${t('roleSell')}</strong><span class="muted">${t('roleSellSub')}</span></span>${I.chev()}</a>
+    <a class="role" href="#buyer"><span class="ic">${I.factory()}</span><span class="stack grow"><strong style="font-size:18px">${t('roleBuy')}</strong><span class="muted">${t('roleBuySub')}</span></span>${I.chev()}</a>
+    ${signedIn() ? '' : `<p class="hint">${t('signInFirst')} <a href="#sign-in" style="font-weight:700">${t('signIn')}</a></p>`}
+  </div></div></section>
+  <section id="how" class="wrap stack g24" style="padding-block:56px"><div class="stack g8"><h2 style="font-size:32px">${t('howTitle')}</h2><p class="muted" style="font-size:18px">${t('howSub')}</p></div>
+  <ol class="how">${[1, 2, 3, 4].map(i => `<li class="card stack g12"><span class="num">${i}</span><h3>${t('how' + i + 't')}</h3><p class="muted" style="font-size:15px">${t('how' + i)}</p></li>`).join('')}</ol></section>` };
+};
+V['sign-in'] = () => {
+  if (MODE === 'shared') {
+    if (signedIn()) return V.account();
+    if (!acct) acct = { name: meName, company: '', role: intent || 'seller', area: 'amman' };
+    return { area: 'account', html: `<div class="wrap stack g20" style="max-width:720px">${flashBox()}<h1>${t('signInTitle')}</h1><p class="muted">${t('claudeSigned')}</p>${acctForm(t('acctSave'))}<p class="hint" style="margin-top:8px">${t('justTesting')}</p>${practiceCard()}</div>` };
+  }
+  const card = id => { const p = DEMO[id]; return `<button type="button" class="role${p.role === (intent || 'seller') ? ' sel' : ''}" style="width:100%;text-align:start;background:var(--card);cursor:pointer" data-act="demoAs" data-id="${id}"><span class="ic">${p.role === 'seller' ? I.build() : I.factory()}</span><span class="stack grow"><strong style="font-size:18px">${txt(p.name)}</strong><span class="muted">${p.role === 'seller' ? t('roleS') : t('roleB')} · ${txt(p.company)} · ${lb(AREA[p.area])}</span></span>${I.chev()}</button>`; };
+  return { area: 'account', html: `<div class="wrap stack g20" style="max-width:720px">${flashBox()}<h1>${t('signInTitle')}</h1><p class="box">${t('demoNote')}</p><h2>${t('demoTitle')}</h2><div class="stack g12">${Object.keys(DEMO).map(card).join('')}</div></div>` };
+};
+function acctForm(btnLabel) {
+  const a = acct, roleBtn = (r, k) => `<button type="button" class="opt" aria-pressed="${a.role === r}" data-act="acctRole" data-id="${r}">${t(k)}</button>`;
+  return `<form class="card stack g20" novalidate>
+    <div class="stack g8"><label class="lbl" for="aName" style="margin:0">${t('acctName')}</label><input id="aName" type="text" autocomplete="name" maxlength="60" value="${esc(a.name)}" data-f="acct" data-k="name">${acctTried && !a.name.trim() ? `<p class="err" role="alert">${t('nameErr')}</p>` : ''}</div>
+    <div class="stack g8"><label class="lbl" for="aCo" style="margin:0">${t('acctCompany')}</label><input id="aCo" type="text" autocomplete="organization" maxlength="80" placeholder="${t('acctCompanyPh')}" value="${esc(a.company)}" data-f="acct" data-k="company"></div>
+    <fieldset><legend class="lbl">${t('acctRole')}</legend><div class="btns">${roleBtn('seller', 'roleSeller')}${roleBtn('buyer', 'roleBuyer')}${roleBtn('both', 'roleBoth')}</div></fieldset>
+    <div class="stack g8"><label class="lbl" for="aArea" style="margin:0">${t('acctArea')}</label><select id="aArea" data-c="acctArea" style="max-width:280px">${Object.keys(AREA).map(k => `<option value="${k}"${a.area === k ? ' selected' : ''}>${lb(AREA[k])}</option>`).join('')}</select></div>
+    ${acctMsg ? `<p class="flash" role="status">${esc(acctMsg)}</p>` : ''}
+    <button type="button" class="btn pri" style="align-self:flex-start" data-act="acctSave">${btnLabel}</button></form>`;
+}
+V.account = () => {
+  if (!signedIn()) return V['sign-in']();
+  const p = me();
+  if (MODE === 'shared') {
+    if (!acct) acct = { name: txt(p.name), company: txt(p.company), role: p.role, area: p.area };
+    return { area: 'account', html: `<div class="wrap stack g20" style="max-width:720px">${flashBox()}<h1>${t('acctTitle')}</h1><p class="muted">${verBadge(ME)}</p>${acctForm(t('acctUpdate'))}<p class="hint">${t('claudeOut')}</p>${practiceCard()}</div>` };
+  }
+  return { area: 'account', html: `<div class="wrap stack g20" style="max-width:720px">${flashBox()}<h1>${t('acctTitle')}</h1>
+    <section class="card stack g12"><div style="display:flex;gap:14px;align-items:center"><span class="av" style="width:56px;height:56px;font-size:18px">${esc(initials(txt(p.name)))}</span><div><strong style="font-size:19px">${esc(txt(p.name))}</strong><p class="muted">${p.role === 'buyer' ? t('roleB') : t('roleS')} · ${esc(txt(p.company))} · ${lb(AREA[p.area])}</p><p class="hint">${verBadge(ME)}</p></div></div>
+    <p class="box">${t('demoNote')}</p><div class="btns"><a class="btn pri" href="#${p.role === 'buyer' ? 'buyer' : 'seller'}">${p.role === 'buyer' ? t('navFind') : t('navHome')}</a><button type="button" class="btn" data-act="signOut">${t('signOut')}</button></div></section>
+    <h2>${t('switchDemo')}</h2><div class="btns">${Object.keys(DEMO).filter(id => id !== ME).map(id => `<button type="button" class="btn sm" data-act="demoAs" data-id="${id}">${txt(DEMO[id].name)} · ${DEMO[id].role === 'seller' ? t('roleS') : t('roleB')}</button>`).join('')}</div></div>` };
+};
+V.seller = () => {
+  const p = me();
+  const mine = S.listings.filter(l => l.seller === ME).sort((a, b) => b.created - a.created);
+  const hr = new Date().getHours(), gr = t(hr < 12 ? 'gm' : hr < 18 ? 'ga' : 'ge');
+  const rows = mine.map(l => { const s = lstat(l); const inner = `${thumb(l)}<span class="stack g4 grow"><strong style="font-size:17px">${esc(itemName(l))}</strong><span class="hint">${esc(s.meta)}</span></span>${s.badge}`;
+    return s.to ? `<button type="button" class="row${fresh(l.created) ? ' pop' : ''}" data-act="go" data-to="${s.to}" data-id="${esc(l.id)}">${inner}</button>` : `<div class="row">${inner}</div>`; }).join('');
+  const nextP = mine.filter(l => l.status === 'accepted').sort((a, b) => (a.date < b.date ? -1 : 1))[0];
+  return { area: 'seller', html: `<div class="wrap stack g24">${flashBox()}
+  <div><h1>${gr}${S.lang === 'ar' ? '، ' : ', '}${esc(txt(p.name))}</h1><p class="muted" style="display:flex;gap:8px;align-items:center;margin-top:6px">${I.pin()}${esc([txt(p.company), lb(AREA[p.area])].filter(Boolean).join(' · '))}</p></div>
+  ${globalStrip()}
+  <div class="cols"><div class="mainc stack g24">
+    <a class="cta" href="#list-scrap"><span class="ic">${I.plus()}</span><span class="stack grow"><strong style="font-size:24px">${t('ctaList')}</strong><span style="opacity:.9">${t('ctaListSub')}</span></span>${I.chev()}</a>
+    <section class="stack g12" aria-labelledby="yl"><h2 id="yl">${t('yourListings')}</h2>${rows || `<div class="empty"><p>${t('noListings')}</p><a class="btn pri" href="#list-scrap">${t('ctaList')}</a></div>`}</section>
+  </div><aside class="sidec">${guideCard()}
+    <section class="card stack g8"><h2 style="font-size:15px" class="muted">${t('nextPickup')}</h2>${nextP ? `<button type="button" class="row" style="padding:0;border:0" data-act="go" data-to="pickup" data-id="${esc(nextP.id)}"><span class="stack g4"><strong>${esc(itemName(nextP))}</strong><span class="hint" style="display:flex;gap:6px;align-items:center">${I.cal()}${fdate(nextP.date)}, ${lb(SLOT[nextP.slot])}</span></span></button>` : `<p class="hint">${t('noPickup')}</p>`}</section>
+  </aside></div></div>` };
+};
+V['list-scrap'] = () => {
+  if (!draft.loc && me() && !draft.tried) draft = Object.assign(newDraft(), { photos: draft.photos, mat: draft.mat, qty: draft.qty, unit: draft.unit });
+  const d = draft, today = isoD(new Date());
+  const qOk = +d.qty > 0, lOk = d.loc.trim().length > 0, dOk = !!d.date && d.date >= today, mx = maxPhotos();
+  const er = (show, k) => (show ? `<p class="err" role="alert">${t(k)}</p>` : '');
+  return { area: 'seller', html: `<div class="wrap stack g20">${flashBox()}${backLink('seller', t('backHome'))}<h1>${t('navList')}</h1>
+  <div class="cols"><form class="card mainc stack g24" novalidate>
+    <fieldset class="stack g12"><legend class="lbl">${t('photos')}</legend><div class="photos">
+      ${d.photos.map((p, i) => `<div class="ph"><img src="${esc(safeUrl(p.url))}" alt="${t('photos')} ${i + 1}"><button type="button" class="btn sm" data-act="rmPhoto" data-id="${i}" aria-label="${t('removePhoto')} ${i + 1}">${I.x()}${t('removePhoto')}</button></div>`).join('')}
+      ${d.photos.length < mx ? `<label class="drop">${I.cam()}<span>${t('addPhoto')}</span><input type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple data-c="photos"></label>` : ''}
+    </div><p class="hint">${t('photoHint', { n: d.photos.length }).replace('6', String(mx))}</p>${d.uploading ? `<p class="hint" role="status">${t('photoUp')}</p>` : ''}${MODE === 'shared' && !ASSETS ? `<p class="hint">${t('photoSmall')}</p>` : ''}${d.photoErr ? `<p class="err" role="alert">${esc(d.photoErr)}</p>` : ''}</fieldset>
+    <fieldset><legend class="lbl">${t('material')}</legend><div class="grid2">${Object.keys(MAT).map(k => `<button type="button" class="opt" aria-pressed="${d.mat === k}" data-act="mat" data-id="${k}">${lb(MAT[k])}</button>`).join('')}</div></fieldset>
+    <div class="stack g8"><label class="lbl" for="qty" style="margin:0">${t('qty')}</label><div class="inrow"><input id="qty" type="text" inputmode="decimal" autocomplete="off" placeholder="${d.unit === 'kg' ? '2500' : '2.5'}" value="${esc(d.qty)}" data-f="num" data-k="qty"><select aria-label="${t('unitL')}" data-c="unit" style="width:auto;flex:none">${['t', 'kg'].map(u => `<option value="${u}"${d.unit === u ? ' selected' : ''}>${t(u === 't' ? 'uT' : 'uKg')}</option>`).join('')}</select></div>
+      <p class="hint">${t('qtyHint')}</p><p class="err" id="warn-qty" hidden>${t('numWarn')}</p>${er(d.tried && !qOk, 'qtyErr')}</div>
+    <div class="two"><div class="stack g8"><label class="lbl" for="loc" style="margin:0">${t('loc')}</label><input id="loc" type="text" autocomplete="street-address" maxlength="140" placeholder="${t('locPh')}" value="${esc(d.loc)}" data-f="loc">${er(d.tried && !lOk, 'locErr')}</div>
+      <div class="stack g8"><label class="lbl" for="area" style="margin:0">${t('area')}</label><select id="area" data-c="area">${Object.keys(AREA).map(k => `<option value="${k}"${d.area === k ? ' selected' : ''}>${lb(AREA[k])}</option>`).join('')}</select></div></div>
+    <fieldset class="stack g8"><legend class="lbl">${t('when')}</legend><div class="inrow"><input type="date" aria-label="${t('pDate')}" min="${today}" value="${esc(d.date)}" data-c="date"><select aria-label="${t('pSlot')}" data-c="slot">${Object.keys(SLOT).map(k => `<option value="${k}"${d.slot === k ? ' selected' : ''}>${lb(SLOT[k])}</option>`).join('')}</select></div>${er(d.tried && !dOk, 'dateErr')}</fieldset>
+    <div class="btns" style="justify-content:flex-end;align-items:center;border-top:1px solid var(--line);padding-top:16px">${d.tried && !(qOk && lOk && dOk) ? `<p class="err" role="alert" style="margin-inline-end:auto">${t('formErr')}</p>` : ''}<a class="btn" href="#seller">${t('cancel')}</a><button type="button" class="btn pri" data-act="post" ${d.uploading || busy ? 'disabled' : ''}>${t('post')}</button></div>
+  </form>
+  <aside class="card sidec stack g16"><h2 style="font-size:18px">${t('nextTitle')}</h2><ol class="steps">${[1, 2, 3, 4].map(i => `<li class="muted" style="align-items:flex-start;font-size:15px"><span class="stp" style="background:var(--tint);border:0;color:var(--green);font-weight:700;font-size:13px">${i}</span><span>${t('next' + i)}</span></li>`).join('')}</ol></aside></div></div>` };
+};
+V.listing = () => {
+  const l = L(S.cur); if (!l || l.seller !== ME) return V.seller();
+  if (l.status === 'accepted' || l.status === 'weighed') return V.pickup(); if (l.status === 'done') return V.receipt();
+  const offs = S.offers.filter(o => o.lid === l.id && o.status !== 'withdrawn');
+  const live = offs.filter(o => o.status === 'open' && !isExpired(o)).sort((a, b) => b.price - a.price);
+  const rest = offs.filter(o => !(o.status === 'open' && !isExpired(o)));
+  const bestId = live[0] && live[0].id, g = gLatest();
+  const card = o => { const p = prof(o.buyer) || {}, ok = l.status === 'open' && o.status === 'open' && !isExpired(o);
+    const st = o.status === 'declined' ? t('stDeclined') : isExpired(o) ? t('expired') : '';
+    return `<article class="card stack g12${o.id === bestId ? ' best' : ''}${fresh(o.updated || o.created) ? ' pop' : ''}"><div class="sb"><div class="stack g4"><h3>${esc(disp(o.buyer))}${p.company ? ` · <span style="font-weight:500">${esc(txt(p.company).split(' · ').pop())}</span>` : ''}</h3><p class="hint">${buyerLine(o.buyer)}</p></div>${o.id === bestId ? `<span class="badge b-green">${t('bestPrice')}</span>` : ''}</div>
+    <p class="price">${jd(num(o.price))} <small>${t('perTon')}</small></p>${l.mat === 'steel' ? `<p>${vsGuide(o.price)}</p>` : ''}<p class="hint">${t('estLine', { v: jd(money(o.price * tonsOf(l))), q: qtyText(l) })}${ok ? ' · ' + expLabel(o) : ''}</p>
+    ${openDetails === o.id ? `<p class="box">${esc(txt(p.company) || disp(o.buyer))} · ${lb(AREA[p.area]) || ''} · ${t('dealsN', { n: deals(o.buyer) })}</p>` : ''}
+    <div class="btns"><button type="button" class="btn sm" style="flex:1" data-act="details" data-id="${esc(o.id)}" aria-expanded="${openDetails === o.id}">${t('details')}</button>${ok ? `<button type="button" class="btn sm pri" style="flex:1" data-act="accept" data-id="${esc(o.id)}">${t('accept')}</button>` : `<span class="badge b-grey" style="align-self:center">${st}</span>`}</div></article>`; };
+  const tip = MODE === 'local' ? `<p>${t('tryBuyer')}</p><button type="button" class="btn pri" data-act="demoAs" data-id="demo-fa" data-to="buyer">${t('asBuyerBtn')}</button>` : `<p>${t('shareTip')}</p>`;
+  return { area: 'seller', html: `<div class="wrap stack g20">${flashBox()}${backLink('seller', t('backListings'))}
+  <div class="sb" style="flex-wrap:wrap;align-items:flex-end"><div class="stack g4"><h1>${esc(itemName(l))}</h1><p class="muted">${esc(l.loc)} · ${lb(AREA[l.area])} · ${t('pickupOn', { date: fdate(l.date), slot: lb(SLOT[l.slot]) })}</p></div>
+  ${l.mat === 'steel' && g ? `<p class="flash" style="font-weight:500">${I.trend()}<span>${t('guideToday', { date: sdate(g.date), g: '<strong>' + jd(gRange(g)) + '</strong>' })}</span></p>` : ''}</div>
+  ${worth(l) ? `<p style="font-weight:600">${worth(l)}</p>` : ''}
+  ${l.photos && l.photos.length ? `<div class="strip">${l.photos.map((u, i) => (safeUrl(u) ? `<img src="${esc(safeUrl(u))}" alt="${t('photos')} ${i + 1}">` : '')).join('')}</div>` : ''}
+  <h2>${t('offersH')} (${live.length})</h2><p class="hint">${t('sellerNoFee')}</p>
+  ${live.length || rest.length ? `<div class="cards">${live.map(card).join('')}${rest.map(card).join('')}</div>` : `<div class="empty"><p>${t('waiting')}</p>${tip}</div>`}
+  <p class="hint">${t('expNote')}</p>
+  <div class="btns" style="align-items:center">${removeAsk ? `<span>${t('removeAsk')}</span><button type="button" class="btn sm" data-act="keep">${t('keep')}</button><button type="button" class="btn sm pri" data-act="remove" data-id="${esc(l.id)}">${t('removeYes')}</button>` : `<button type="button" class="btn sm" data-act="askRemove">${t('removeListing')}</button>`}</div></div>` };
+};
+V.pickup = () => {
+  const l = L(S.cur); if (!l || l.seller !== ME) return V.seller(); if (l.status === 'open') return V.listing(); if (l.status === 'done') return V.receipt(); if (l.status === 'removed') return V.seller();
+  const o = O(l.acceptedOffer) || { price: 0, buyer: l.buyer }, bname = disp(o.buyer), weighed = l.status === 'weighed', wOk = +weightDraft > 0;
+  const wT = weightUnit === 'kg' ? +weightDraft / 1000 : +weightDraft;
+  const step = (k, s) => `<li class="${s}"><span class="stp ${s}">${s === 'done' ? I.check(15) : ''}</span>${t(k)}</li>`;
+  const msgs = l.msgs || [];
+  return { area: 'seller', html: `<div class="wrap stack g24" style="max-width:1040px">${flashBox()}${backLink('seller', t('backListings'))}
+  <div class="stack g8" style="align-items:center;text-align:center"><span class="num" style="width:68px;height:68px">${I.check(34)}</span><h1>${t('accTitle')}</h1><p class="muted" style="font-size:18px">${t('accSub', { buyer: esc(bname), p: '<strong>' + jd(num(o.price)) + '</strong>', item: esc(itemName(l)) })}</p></div>
+  <div class="cols"><section class="card mainc stack g16" aria-labelledby="cH"><h2 id="cH" class="muted" style="font-size:15px">${t('collector')}</h2>
+    <div style="display:flex;gap:14px;align-items:center"><span class="av" style="width:56px;height:56px">${I.truck()}</span><div><strong style="font-size:19px">${lb(COLLECTOR)}</strong><p class="muted">${t('collSub')}</p></div></div>
+    <p class="box" style="display:flex;gap:8px;align-items:center;color:var(--ink)">${I.cal()}<span><strong>${fdate(l.date)}, ${lb(SLOT[l.slot])}</strong> · ${esc(l.loc)}</span></p>
+    <div class="btns"><button type="button" class="btn sm" style="flex:1" data-act="call" aria-expanded="${showCall}">${I.phone()}${t('call')}</button><button type="button" class="btn sm" style="flex:1" data-act="msgT" aria-expanded="${showMsg}">${I.msg()}${t('message')}</button></div>
+    ${showCall ? `<p class="box"><a href="tel:+962790000000" class="ltr">079 000 0000</a> · ${t('callNote')}</p>` : ''}
+    ${showMsg ? `<div class="stack g8">${msgs.length ? `<div class="msgs">${msgs.map(m => `<p class="msg">${esc(m.text)}<br><span class="hint" style="font-size:12px">${t('msgSent', { time: ftime(m.at) })}</span></p>`).join('')}</div>` : ''}<label class="lbl" for="msgT" style="margin:0">${t('msgLbl', { name: lb(COLLECTOR) })}</label><textarea id="msgT" maxlength="500" placeholder="${t('msgPh')}"></textarea><button type="button" class="btn sm pri" style="align-self:flex-end" data-act="sendMsg">${t('send')}</button></div>` : ''}
+  </section>
+  <section class="card sidec stack g16" aria-labelledby="pH"><h2 id="pH" class="muted" style="font-size:15px">${t('progress')}</h2><ol class="steps">${step('p1', 'done')}${step('p2', 'done')}${step('p3', weighed ? 'done' : 'now')}${step('p4', weighed ? 'now' : 'todo')}${step('p5', 'todo')}</ol></section></div>
+  ${weighed ? `<div class="card stack g12" style="align-items:center;text-align:center"><p style="font-size:18px;font-weight:700">${esc(t('waitBuyer', { buyer: bname, w: num(l.weight) }))}</p>${MODE === 'local' ? `<p class="hint">${esc(t('waitBuyerTip', { buyer: bname }))}</p><button type="button" class="btn out" data-act="demoAs" data-id="${esc(o.buyer)}" data-to="my-offers">${t('openMyOffers')}</button>` : `<p class="hint">${esc(t('buyerConfirms', { buyer: bname }))}</p>`}</div>`
+  : `<section class="card stack g16" aria-labelledby="wH"><h2 id="wH">${t('weightRec')}</h2><div class="two">
+     <div class="stack g8"><label class="lbl" for="wgt" style="margin:0">${t('weighLbl')}</label><div class="inrow"><input id="wgt" type="text" inputmode="decimal" autocomplete="off" placeholder="${weightUnit === 'kg' ? '2380' : '2.38'}" value="${esc(weightDraft)}" data-f="num" data-k="weight"><select aria-label="${t('unitL')}" data-c="wunit" style="width:auto;flex:none">${['t', 'kg'].map(u => `<option value="${u}"${weightUnit === u ? ' selected' : ''}>${t(u === 't' ? 'uT' : 'uKg')}</option>`).join('')}</select></div><p class="err" id="warn-weight" hidden>${t('numWarn')}</p>${weighTried && !wOk ? `<p class="err" role="alert">${t('weighErr')}</p>` : ''}</div>
+     <div class="stack g8"><span class="lbl" style="margin:0">${t('scalePhoto')}</span><div class="photos">${scaleDraft ? `<div class="ph"><img src="${esc(safeUrl(scaleDraft.url))}" alt="${t('scaleImg')}"><button type="button" class="btn sm" data-act="rmScale">${I.x()}${t('removePhoto')}</button></div>` : `<label class="drop">${I.cam()}<span>${t('addScale')}</span><input type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-c="scale"></label>`}</div></div></div>
+     ${weighWarn ? `<div class="box stack g8" id="weighWarn" role="alert" style="background:var(--amber-bg);color:var(--amber)"><p style="font-weight:600">${t('weighFar', { w: num(wT), est: qtyText(l) })}</p><div class="btns"><button type="button" class="btn sm" data-act="weighFix">${t('fixIt')}</button><button type="button" class="btn sm pri" data-act="weighForce">${t('weighForce', { w: num(wT) })}</button></div></div>` : ''}
+     <button type="button" class="btn pri" style="align-self:center;min-height:56px;padding:0 36px" data-act="weigh" ${busy ? 'disabled' : ''}>${t('confirmWeight')}</button></section>`}
+  </div>` };
+};
+function receiptText(l) { const o = O(l.acceptedOffer) || { price: 0, buyer: l.buyer }, p = prof(o.buyer) || {};
+  return [t('brand') + ' · ' + t('receipt') + ' ' + l.receiptNo + ' · ' + fday(l.doneAt), t('rMat') + ': ' + lb(MAT[l.mat]), t('rW') + ': ' + t('tonsN', { q: num(l.weight) }), t('rPrice') + ': ' + jd(num(o.price)) + ' ' + t('perTon'), t('rBuyer') + ': ' + disp(o.buyer) + (p.area ? ', ' + lb(AREA[p.area]) : ''), t('amount') + ': ' + jd(money(l.weight * o.price))].join('\n'); }
+V.receipt = () => {
+  const l = L(S.cur); if (!l || l.seller !== ME) return V.seller(); if (l.status !== 'done') return l.status === 'open' ? V.listing() : V.pickup();
+  const o = O(l.acceptedOffer) || { price: 0, buyer: l.buyer }, bp = prof(o.buyer) || {}, ga = gAt(isoD(new Date(l.doneAt)));
+  const conf = who => `<div class="sb" style="align-items:center"><span>${who}</span><span style="display:flex;gap:6px;align-items:center;color:var(--green);font-weight:700">${I.check(18)}${t('confirmedL')}</span></div>`;
+  return { area: 'seller', html: `<div class="wrap stack g20">${flashBox()}${backLink('receipts', t('navReceipts'))}<h1>${t('rcTitle')}</h1>
+  <div class="cols"><div class="mainc stack g20" style="flex-basis:400px">
+    <section class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap" aria-label="${t('weightRec')}"><span class="thumb" style="width:120px;height:120px;border-radius:16px">${safeUrl(l.scale) ? `<img src="${esc(safeUrl(l.scale))}" alt="${t('scaleImg')}">` : I.scale(30)}</span>
+      <div class="stack g4"><p class="muted">${t('weightRec')}</p><p style="font-size:46px;font-weight:800;line-height:1.1">${t('tonsN', { q: num(l.weight) })}</p><p class="hint">${t('recorded', { time: ftime(l.weighedAt) })}</p></div></section>
+    <section class="card stack g12"><h2 class="muted" style="font-size:15px">${t('both')}</h2>${conf(t('youSeller'))}${conf(esc(t('buyerSide', { buyer: disp(o.buyer) })))}</section>
+    <section class="card stack g12">${rateBox(l, o.buyer)}</section>
+  </div>
+  <section class="card mainc stack g12" style="flex-basis:400px" aria-labelledby="rH"><div class="sb" style="align-items:baseline"><h2 id="rH">${t('receipt')}</h2><span class="hint"><span class="ltr">#${esc(l.receiptNo)}</span> · ${fday(l.doneAt)}</span></div>
+    <dl class="rc"><div><dt>${t('rMat')}</dt><dd>${lb(MAT[l.mat])}</dd></div><div><dt>${t('rW')}</dt><dd>${t('tonsN', { q: num(l.weight) })}</dd></div><div><dt>${t('rPrice')}</dt><dd>${jd(num(o.price))} ${t('perTon')}</dd></div><div><dt>${t('rBuyer')}</dt><dd>${esc(disp(o.buyer))}${bp.area ? (S.lang === 'ar' ? '، ' : ', ') + lb(AREA[bp.area]) : ''}</dd></div></dl>
+    <div class="total"><strong style="font-size:18px">${t('amount')}</strong><b>${jd(money(l.weight * o.price))}</b></div><p class="hint">${t('paid')}</p>${l.mat === 'steel' && ga ? `<p class="hint">${t('guideThatDay', { date: fdate(ga.date), g: jd(gRange(ga)) })}</p>` : ''}
+    ${copied ? `<p class="${copied === 'ok' ? 'hint' : 'err'}" role="status">${t(copied === 'ok' ? 'copied' : 'copyFail')}</p>${copied !== 'ok' ? `<textarea readonly style="min-height:150px">${esc(receiptText(l))}</textarea>` : ''}` : ''}
+    <a class="btn out" href="https://wa.me/?text=${encodeURIComponent(receiptText(l))}" target="_blank" rel="noopener">${t('sendMgr')}</a>
+    <div class="btns"><button type="button" class="btn out" style="flex:1 1 180px" data-act="copy">${I.doc(18)}${t('copyR')}</button><a class="btn pri" style="flex:1 1 140px" href="#seller">${t('done')}</a></div></section></div></div>` };
+};
+V.receipts = () => {
+  const done = S.listings.filter(l => l.seller === ME && l.status === 'done').sort((a, b) => b.doneAt - a.doneAt);
+  return { area: 'seller', html: `<div class="wrap stack g20">${flashBox()}<h1>${t('receiptsTitle')}</h1>${done.length ? done.map(l => { const o = O(l.acceptedOffer) || { price: 0, buyer: l.buyer };
+    return `<button type="button" class="row" data-act="go" data-to="receipt" data-id="${esc(l.id)}">${thumb(l)}<span class="stack g4 grow"><strong>${t('receiptNo', { no: '<span class="ltr">' + esc(l.receiptNo) + '</span>' })} · ${lb(MAT[l.mat])}</strong><span class="hint">${fday(l.doneAt)} · ${t('tonsN', { q: num(l.weight) })} · ${esc(disp(o.buyer))}</span></span><strong style="white-space:nowrap">${jd(money(l.weight * o.price))}</strong></button>`; }).join('')
+    : `<div class="empty"><p>${t('noReceipts')}</p></div>`}</div>` };
+};
+function results() {
+  const ql = q.trim().toLowerCase(), open = S.listings.filter(l => l.status === 'open');
+  const list = open.filter(l => (fMat === 'all' || l.mat === fMat) && (fArea === 'all' || l.area === fArea) && (!ql || [itemName(l), l.loc, lb(AREA[l.area]), MAT[l.mat].en, MAT[l.mat].ar, (AREA[l.area] || {}).en, (AREA[l.area] || {}).ar, disp(l.seller)].join(' ').toLowerCase().includes(ql)));
+  const g = gLatest();
+  const card = l => {
+    const own = l.seller === ME;
+    const mine = S.offers.filter(o => o.lid === l.id && o.buyer === ME && o.status === 'open').sort((a, b) => b.created - a.created)[0];
+    const n = openOffers(l.id).length;
+    const panel = offerFor === l.id ? `<div class="box stack g8" style="color:var(--ink)"><label class="lbl" for="op" style="margin:0">${t('yourPrice')}</label><input id="op" type="text" inputmode="decimal" autocomplete="off" placeholder="${t('egPrice')}" value="${esc(offerPrice)}" data-f="num" data-k="offerPrice">
+      <p class="err" id="warn-offerPrice" hidden>${t('numWarn')}</p>${l.mat === 'steel' && g ? `<p class="hint">${t('guideToday', { date: sdate(g.date), g: jd(gRange(g)) })}</p><p id="vsg">${vsGuide(+offerPrice)}</p>` : ''}<div id="calcBox">${calcBox(l, +offerPrice)}</div>${offerErr ? `<p class="err" role="alert">${t('priceErr')}</p>` : ''}
+      <div class="btns"><button type="button" class="btn sm" data-act="offerCancel">${t('cancel')}</button><button type="button" class="btn sm pri" data-act="offerSend" data-id="${esc(l.id)}" ${busy ? 'disabled' : ''}>${t('sendOffer')}</button></div></div>` : '';
+    const mineBox = mine && !isExpired(mine) ? `<p class="box" style="color:var(--green);font-weight:600">${t('yourOffer', { p: jd(num(mine.price)), exp: expLabel(mine) })}</p>` : '';
+    const btns = own ? `<p class="box">${t('ownListing')}</p><button type="button" class="btn out" data-act="go" data-to="listing" data-id="${esc(l.id)}">${t('manageListing')}</button>` : offerFor === l.id ? '' : mine && !isExpired(mine) ? `<div class="btns"><button type="button" class="btn sm" style="flex:1" data-act="withdraw" data-id="${esc(mine.id)}">${t('withdraw')}</button><button type="button" class="btn sm pri" style="flex:1" data-act="offerOpen" data-id="${esc(l.id)}">${t('changeOffer')}</button></div>` : `<button type="button" class="btn pri" data-act="offerOpen" data-id="${esc(l.id)}">${t('makeOffer')}</button>`;
+    return `<article class="card stack g16${fresh(l.created) ? ' pop' : ''}"><div style="display:flex;gap:16px">${thumb(l, true)}<div class="stack g4 grow"><h3>${esc(itemName(l))}${own ? ` <span class="badge b-tint">${t('yourListingTag')}</span>` : ''}</h3><p class="hint">${esc(l.loc)} · ${lb(AREA[l.area])}</p><p class="hint">${t('pickupOn', { date: fdate(l.date), slot: lb(SLOT[l.slot]) })}</p><p class="hint">${esc(t('sellerLine2', { name: disp(l.seller) }))} · ${verBadge(l.seller)} · ${rText(l.seller)}</p><p class="hint">${t('postedAgo', { ago: ago(l.created) })} · ${t('offersSoFar', { n: n })}</p>${worth(l) ? `<p style="font-weight:600;font-size:15px">${worth(l)}</p>` : ''}</div></div>
+    ${l.photos && l.photos.length > 1 ? `<div class="strip">${l.photos.slice(1).map((u, i) => (safeUrl(u) ? `<img src="${esc(safeUrl(u))}" alt="${t('photos')} ${i + 2}">` : '')).join('')}</div>` : ''}${mineBox}${panel}${btns}</article>`;
+  };
+  return `<p class="muted">${t('openN', { n: list.length })}</p>${list.length ? `<div class="cards">${list.map(card).join('')}</div>` : `<div class="empty"><p>${open.length ? t('noMatch') : t('noOpen')}</p></div>`}`;
+}
+V.buyer = () => ({ area: 'buyer', html: `<div class="wrap stack g20">${flashBox()}<h1>${t('findTitle')}</h1>${globalStrip()}
+  <div class="btns" style="align-items:center"><label style="flex:1 1 300px;display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border-radius:14px;border:1px solid var(--field);background:var(--card);color:var(--muted)">${I.search()}<span class="sr">${t('search')}</span><input type="search" placeholder="${t('searchPh')}" value="${esc(q)}" data-f="q" style="border:0;min-height:46px;padding:0;background:transparent"></label>
+  <select aria-label="${t('area')}" data-c="fArea" style="width:auto;min-height:48px">${['all'].concat(Object.keys(AREA)).map(k => `<option value="${k}"${fArea === k ? ' selected' : ''}>${k === 'all' ? t('allAreas') : lb(AREA[k])}</option>`).join('')}</select></div>
+  <div class="btns" role="group" aria-label="${t('material')}" style="gap:8px">${['all'].concat(Object.keys(MAT)).map(k => `<button type="button" class="opt pill" aria-pressed="${fMat === k}" data-act="fMat" data-id="${k}">${k === 'all' ? t('allMat') : lb(MAT[k])}</button>`).join('')}</div>
+  <div id="results" class="stack g16" aria-live="polite">${results()}</div></div>` });
+V['my-offers'] = () => {
+  const mine = S.offers.filter(o => o.buyer === ME).sort((a, b) => (b.updated || b.created) - (a.updated || a.created));
+  const by = f => mine.filter(o => { const l = L(o.lid); return l && f(o, l); });
+  const action = by((o, l) => o.status === 'accepted' && l.status === 'weighed'), pickups = by((o, l) => o.status === 'accepted' && l.status === 'accepted');
+  const open = by(o => o.status === 'open' && !isExpired(o)), done = by((o, l) => o.status === 'accepted' && l.status === 'done');
+  const closed = by(o => o.status === 'declined' || o.status === 'withdrawn' || isExpired(o));
+  const nowD = new Date(), monthD = done.filter(o => { const dd = new Date(L(o.lid).doneAt); return dd.getMonth() === nowD.getMonth() && dd.getFullYear() === nowD.getFullYear(); });
+  const monthT = monthD.reduce((a, o) => a + (+L(o.lid).weight || 0), 0), monthF = monthD.reduce((a, o) => a + FEE_RATE * (+L(o.lid).weight || 0) * (+o.price || 0), 0);
+  const billBox = monthT > 0 ? `<p class="flash" style="font-weight:500"><span>${t('monthBill', { f: '<strong>' + jd(money(monthF)) + '</strong>', q: t('tonsN', { q: num(Math.round(monthT * 100) / 100) }) })}</span></p>` : '';
+  const row = (o, extra, badge) => { const l = L(o.lid); return `<div class="row" style="flex-wrap:wrap">${thumb(l)}<span class="stack g4 grow"><strong>${esc(itemName(l))}</strong><span class="hint">${esc(l.loc)} · ${lb(AREA[l.area])} · ${jd(num(o.price))} ${t('perTon')} · ${esc(disp(l.seller))}</span>${extra || ''}</span>${badge || ''}</div>`; };
+  const sec = (k, arr, f) => (arr.length ? `<section class="stack g12"><h2>${t(k)}</h2>${arr.map(f).join('')}</section>` : '');
+  return { area: 'buyer', html: `<div class="wrap stack g24">${flashBox()}<h1>${t('myTitle')}</h1>${billBox}${mine.length ? '' : `<div class="empty"><p>${t('noMyOffers')}</p><a class="btn pri" href="#buyer">${t('navFind')}</a></div>`}
+  ${sec('secAction', action, o => { const l = L(o.lid); return row(o, `<span style="font-weight:600">${t('confirmAsk', { w: num(l.weight) })}</span>`, `<button type="button" class="btn pri" data-act="confirmW" data-id="${esc(l.id)}">${t('confirmBtn', { w: num(l.weight) })}</button>`); })}
+  ${sec('secPickups', pickups, o => { const l = L(o.lid); return row(o, `<span class="hint" style="display:flex;gap:6px;align-items:center">${I.cal()}${t('pickupOn', { date: fdate(l.date), slot: lb(SLOT[l.slot]) })}</span>`, `<span class="badge b-amber">${t('stAccepted')}</span>`); })}
+  ${sec('secOpen', open, o => row(o, `<span class="hint">${expLabel(o)}</span>`, `<button type="button" class="btn sm" data-act="withdraw" data-id="${esc(o.id)}">${t('withdraw')}</button>`))}
+  ${sec('secDone', done, o => { const l = L(o.lid); return row(o, `<span class="hint">${t('receiptNo', { no: '<span class="ltr">' + esc(l.receiptNo) + '</span>' })} · ${t('tonsN', { q: num(l.weight) })} · ${t('feeLine', { f: jd(money(FEE_RATE * l.weight * o.price)) })}</span>${rateBox(l, l.seller)}`, `<strong style="white-space:nowrap">${t('youPay', { v: jd(money(l.weight * o.price)) })}</strong>`); })}
+  ${sec('secClosed', closed, o => row(o, '', `<span class="badge b-grey">${o.status === 'withdrawn' ? t('stWithdrawn') : o.status === 'declined' ? t('stDeclined') : t('expired')}</span>`))}</div>` };
+};
+function teamOk() { const u = +team.usd, r = +team.rate, a = +team.dl, b = +team.dh; return u > 0 && r > 0 && team.dl !== '' && team.dh !== '' && a >= 0 && b < 100 && a <= b && !!team.date; }
+function teamPreview() { const ok = teamOk(), g = { usd: +team.usd, rate: +team.rate, dl: +team.dl, dh: +team.dh };
+  return `<p style="font-weight:600;color:var(--green)">${t('guideOn', { date: fdate(team.date) })}</p><p class="hint">${lb(MAT.steel)}</p><p class="price">${ok ? jd(gRange(g)) : '—'} <small>${t('perTon')}</small></p><p class="hint" style="font-size:13px">${t('benchShort', { usd: ok ? num(g.usd) : '—' })}</p>`; }
+V.team = () => {
+  if ((MODE === 'shared' && !CAN_EDIT) || AS_USER || !OWNER()) return { area: 'team', html: `<div class="wrap"><div class="empty"><p>${t('teamOnly')}</p><a class="btn" href="#home">${t('navBack')}</a></div></div>` };
+  if (!team) { const g = gLatest() || { usd: 400, rate: 0.709, dl: 34, dh: 41 }; team = { date: isoD(new Date()), usd: String(g.usd), rate: String(g.rate), dl: String(g.dl), dh: String(g.dh) }; }
+  const ok = teamOk();
+  const field = (k, lab, hint) => `<div class="stack g8"><label class="lbl" for="t-${k}" style="margin:0">${lab}</label><input id="t-${k}" type="text" inputmode="decimal" autocomplete="off" value="${esc(team[k])}" data-f="num" data-k="team-${k}" style="max-width:240px">${hint ? `<p class="hint">${hint}</p>` : ''}</div>`;
+  const hist = gSorted().slice(0, 6);
+  const mem = Object.keys(S.profiles).filter(id => MODE === 'local' || !DEMO[id]);
+  return { area: 'team', html: `<div class="wrap stack g24">${flashBox()}<div class="stack g8"><h1>${t('teamTitle')}</h1><p class="muted" style="max-width:760px">${t('teamSub')}</p></div>
+  <div class="cols"><form class="card mainc stack g20" novalidate><h2>${t('entry')}</h2>
+    <div class="stack g8"><label class="lbl" for="t-date" style="margin:0">${t('date')}</label><input id="t-date" type="date" value="${esc(team.date)}" data-c="teamDate" style="max-width:240px"></div>
+    ${field('usd', t('usdL'), t('usdHint'))}${field('rate', t('rateL'), t('rateHint'))}
+    <fieldset class="stack g8"><legend class="lbl">${t('discL')}</legend><div style="display:flex;gap:10px;align-items:center"><label for="t-dl" class="hint">${t('from')}</label><input id="t-dl" type="text" inputmode="decimal" autocomplete="off" value="${esc(team.dl)}" data-f="num" data-k="team-dl" style="width:96px"><label for="t-dh" class="hint">${t('to')}</label><input id="t-dh" type="text" inputmode="decimal" autocomplete="off" value="${esc(team.dh)}" data-f="num" data-k="team-dh" style="width:96px"></div><p class="hint">${t('discHint')}</p></fieldset>
+    <p class="err" id="warn-team" hidden>${t('numWarn')}</p><p class="err" id="teamErr" ${ok ? 'hidden' : ''}>${t('teamErr')}</p>
+    <div class="btns" style="border-top:1px solid var(--line);padding-top:16px;align-items:center"><button type="button" class="btn pri" id="pubBtn" data-act="publish" ${ok ? '' : 'disabled'}>${t('publish')}</button></div>
+    ${teamMsg ? `<p class="flash" role="status">${esc(teamMsg)}</p>` : ''}
+  </form><div class="sidec"><section class="card stack g12" aria-labelledby="pvH"><h2 id="pvH" class="muted" style="font-size:15px">${t('preview')}</h2><div class="box stack g4" id="tprev" style="background:var(--card);border:1px solid var(--line);color:var(--ink)">${teamPreview()}</div></section>
+  <section class="card stack g8" aria-labelledby="hH"><h2 id="hH" class="muted" style="font-size:15px">${t('history')}</h2>${hist.length ? `<div class="hist"><div class="hint" style="font-weight:600"><span>${t('hDate')}</span><span>${t('hGlobal')}</span><span>${t('hLocal')}</span></div>${hist.map(g => `<div><span>${fdate(g.date)} <span class="badge b-grey">${esc(srcName(g))}</span></span><span class="ltr">$${num(g.usd)}</span><span>${jd(gRange(g))}</span></div>`).join('')}</div>` : `<p class="hint">${t('noGuide')}</p>`}</section></div></div>
+  <section class="card stack g12" aria-labelledby="mH"><h2 id="mH">${t('members')}</h2>${mem.length ? mem.map(id => { const p = prof(id); return `<div class="sb" style="align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px"><span class="stack"><strong>${esc(txt(p.name))}${id === ME ? ` <span class="badge b-grey">${t('youTag')}</span>` : ''}</strong><span class="hint">${p.role === 'both' ? t('roleSB') : p.role === 'buyer' ? t('roleB') : t('roleS')} · ${esc(txt(p.company))} · ${lb(AREA[p.area]) || ''}</span></span><span class="btns" style="align-items:center">${verBadge(id)}<button type="button" class="btn sm" data-act="verify" data-id="${esc(id)}">${isVer(id) ? t('unverify') : t('verify')}</button></span></div>`; }).join('') : `<p class="hint">${t('noMembers')}</p>`}</section></div>` };
+};
+
+/* ---------- render and routing ---------- */
+const VIEWS = ['home', 'sign-in', 'account', 'seller', 'list-scrap', 'listing', 'pickup', 'receipt', 'receipts', 'buyer', 'my-offers', 'team'];
+let intent = null;
+function curView() { const h = (location.hash || '').slice(1); return VIEWS.includes(h) ? h : 'home'; }
+function pick(name) {
+  if (SELLER_V.includes(name) || BUYER_V.includes(name)) {
+    if (!signedIn()) { intent = SELLER_V.includes(name) ? 'seller' : 'buyer'; return V['sign-in'](); }
+    if (SELLER_V.includes(name) && !canSell()) return gateMsg('needSeller');
+    if (BUYER_V.includes(name) && !canBuy()) return gateMsg('needBuyer');
+  }
+  return V[name]();
+}
+function render(top) {
+  pendingRender = false;
+  const name = curView(); if (flash && flashView !== name) flash = null;
+  const v = pick(name);
+  document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr'; document.title = t('title');
+  app.innerHTML = practiceBar() + header(v.area) + `<main id="main" class="${v.flush ? 'flush' : ''}">${v.html}</main>` + footer();
+  if (top) window.scrollTo(0, 0);
+}
+function scheduleRender() { const a = document.activeElement; if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && app.contains(a)) { pendingRender = true; return; } render(false); }
+document.addEventListener('focusout', () => setTimeout(() => { if (pendingRender) scheduleRender(); }, 0));
+function go(to, id) { if (id) S.cur = id; menuOpen = false; removeAsk = false; showCall = false; showMsg = false; copied = ''; openDetails = null;
+  if (curView() === to && location.hash) render(true); else location.hash = to; }
+function setFlash(text, view, to, label) { flash = { text: text, to: to, label: label }; flashView = view; }
+window.addEventListener('hashchange', () => { menuOpen = false; resetAsk = false; teamMsg = ''; acctMsg = ''; offerFor = null; render(true); });
+window.addEventListener('storage', e => { if (e.key === K && MODE === 'local') { P = loadLocal(); Object.assign(S, { listings: P.listings, offers: P.offers, ratings: P.ratings || [], guide: P.guide, verified: P.verified, seen: P.seen }); ME = P.user && DEMO[P.user] ? P.user : null; render(false); } });
+
+/* ---------- events ---------- */
+const ACT = {
+  lang: () => { S.lang = S.lang === 'en' ? 'ar' : 'en'; saveLocal(); render(false); },
+  how: () => { if (curView() !== 'home') { location.hash = 'home'; setTimeout(() => { const el = document.getElementById('how'); if (el) el.scrollIntoView(); }, 50); return; } const el = document.getElementById('how'); if (el) el.scrollIntoView({ behavior: 'smooth' }); },
+  go: (id, b) => go(b.dataset.to, id),
+  bell: role => { if (!menuOpen) { menuSeen = S.seen[role] || 0; menuOpen = true; markSeen(role); } else menuOpen = false; render(false); },
+  evt: i => { const e = menuEvents[+i]; menuOpen = false; if (e) go(e.to, e.id); else render(false); },
+  asUser: () => { AS_USER = true; try { localStorage.setItem('mawared-as-user', '1'); } catch (e) {} if (curView() === 'team') go('home'); else render(false); window.scrollTo(0, 0); },
+  asOwner: () => { AS_USER = false; try { localStorage.removeItem('mawared-as-user'); } catch (e) {} render(false); },
+  rate: async (id, b) => { const l = L(id); if (!l || l.status !== 'done' || myRating(id) || !guard()) return; const s = +(b && b.dataset.s); if (!(s >= 1 && s <= 5)) return;
+    const other = l.seller === ME ? l.buyer : l.seller; if (!other) return; const r = { id: id + '_' + ME, lid: id, from: ME, to: other, stars: s, created: Date.now() };
+    S.ratings = (S.ratings || []).concat([r]); if (MODE === 'local') P.ratings = S.ratings; await put('ratings', r.id, r); render(false); },
+  reset: () => { resetAsk = true; render(false); }, resetNo: () => { resetAsk = false; render(false); },
+  resetYes: () => { const keepUser = ME; P = freshLocal(S.lang); P.user = keepUser; Object.assign(S, { listings: P.listings, offers: P.offers, ratings: P.ratings || [], guide: P.guide, verified: P.verified, seen: P.seen }); saveLocal(); draft = newDraft(); team = null; resetAsk = false; flash = null; go('home'); },
+  demoAs: (id, b) => { if (!DEMO[id]) return; ME = id; saveLocal(); draft = newDraft(); offerFor = null; const p = DEMO[id]; go((b && b.dataset.to) || (p.role === 'buyer' ? 'buyer' : intent === 'buyer' && p.role !== 'seller' ? 'buyer' : 'seller')); },
+  signOut: () => { ME = null; saveLocal(); draft = newDraft(); go('home'); },
+  practiceOn: () => { if (!SHARED) return; P.practice = true; stopShared(); saveLocal(); go(ME ? (DEMO[ME].role === 'buyer' ? 'buyer' : 'seller') : 'sign-in'); },
+  practiceOff: () => { if (!SHARED) return; P.practice = false; saveLocal(); startShared(); go('home'); },
+  acctRole: id => { acct.role = id; render(false); },
+  acctSave: async () => { acctTried = true; if (!acct.name.trim()) { render(false); return; } if (!guard()) return;
+    const isNew = !signedIn(), p = { name: acct.name.trim().slice(0, 60), company: acct.company.trim().slice(0, 80), role: acct.role, area: acct.area, created: isNew ? Date.now() : (me().created || Date.now()) };
+    S.profiles[ME] = p; busy = true; const ok = await put('profiles', ME, p); busy = false; acctTried = false; if (!ok) return;
+    draft = newDraft(); if (isNew) { acct = null; setFlash(t('newAccount'), p.role === 'buyer' ? 'buyer' : 'seller'); go(p.role === 'buyer' ? 'buyer' : intent === 'buyer' && p.role === 'both' ? 'buyer' : 'seller'); } else { acctMsg = t('saved'); render(false); } },
+  gday: id => { guideDay = +id; render(false); },
+  mat: id => { draft.mat = id; render(false); },
+  rmPhoto: id => { draft.photos.splice(+id, 1); draft.photoErr = ''; render(false); },
+  post: async () => { if (!guard()) return; const d = draft, ok = +d.qty > 0 && d.loc.trim() && d.date >= isoD(new Date());
+    if (!ok) { d.tried = true; render(false); const e = document.querySelector('.err[role=alert]'); if (e) e.scrollIntoView({ block: 'center' }); return; }
+    busy = true; render(false); const l = await postListing(); busy = false; if (!l) return; draft = newDraft(); setFlash(t('posted'), 'listing'); go('listing', l.id); },
+  details: id => { openDetails = openDetails === id ? null : id; render(false); },
+  accept: async id => { if (!guard()) return; const o = O(id); busy = true; const ok = await acceptOffer(id); busy = false; if (ok) go('pickup', o.lid); else render(false); },
+  askRemove: () => { removeAsk = true; render(false); }, keep: () => { removeAsk = false; render(false); },
+  remove: async id => { if (!guard()) return; await removeListing(id); removeAsk = false; go('seller'); },
+  call: () => { showCall = !showCall; render(false); },
+  msgT: () => { showMsg = !showMsg; render(false); const el = document.getElementById('msgT'); if (el) el.focus(); },
+  sendMsg: async () => { const el = document.getElementById('msgT'), l = L(S.cur); if (!el || !l || !el.value.trim() || !guard()) return; const m = (l.msgs || []).concat([{ text: el.value.trim().slice(0, 500), at: Date.now() }]).slice(-40); el.value = ''; await setL(l.id, { msgs: m }); render(false); const n = document.getElementById('msgT'); if (n) n.focus(); },
+  weigh: async (id, b, force) => { if (!(+weightDraft > 0)) { weighTried = true; render(false); return; } if (!guard()) return;
+    const l = L(S.cur), tn = weightUnit === 'kg' ? +weightDraft / 1000 : +weightDraft, est = l ? tonsOf(l) : tn;
+    if (!force && (tn < est / 10 || tn > est * 10)) { weighWarn = true; render(false); const w = document.getElementById('weighWarn'); if (w) w.scrollIntoView({ block: 'center' }); return; }
+    weighWarn = false; busy = true; await recordWeight(S.cur, tn, scaleDraft && (scaleDraft.remote || scaleDraft.url)); busy = false; weightDraft = ''; scaleDraft = null; weighTried = false; render(true); },
+  weighForce: () => ACT.weigh(null, null, true),
+  weighFix: () => { weighWarn = false; render(false); const w = document.getElementById('wgt'); if (w) { w.focus(); w.select(); } },
+  rmScale: () => { scaleDraft = null; render(false); },
+  copy: () => { const l = L(S.cur); if (!l) return; const txt2 = receiptText(l);
+    try { navigator.clipboard.writeText(txt2).then(() => { copied = 'ok'; render(false); }, () => { copied = 'fail'; render(false); }); } catch (e) { copied = 'fail'; render(false); } },
+  fMat: id => { fMat = id; render(false); },
+  offerOpen: id => { offerFor = id; const mine = S.offers.find(o => o.lid === id && o.buyer === ME && o.status === 'open'); const lst = L(id), gg = gLatest();
+    offerPrice = mine ? num(mine.price) : (lst && lst.mat === 'steel' && gg ? String(gMid(gg)) : ''); offerErr = false; render(false); const el = document.getElementById('op'); if (el) el.focus(); },
+  offerCancel: () => { offerFor = null; offerErr = false; render(false); },
+  offerSend: async id => { if (!(+offerPrice > 0)) { offerErr = true; render(false); const el = document.getElementById('op'); if (el) el.focus(); return; } if (!guard()) return;
+    const l = L(id); busy = true; const ok = await sendOffer(id, +offerPrice); busy = false; if (ok === false) return; offerFor = null; offerPrice = ''; offerErr = false; setFlash(t('offerSent', { name: l ? disp(l.seller) : '' }), 'buyer', 'my-offers', t('navMyOffers')); render(false); },
+  withdraw: async id => { const o = O(id); if (o && o.status === 'open' && guard()) await setO(id, { status: 'withdrawn', updated: Date.now() }); render(false); },
+  confirmW: async id => { if (!guard()) return; await buyerConfirm(id); render(false); },
+  publish: async () => { if (!teamOk() || !guard()) return; const e = { date: team.date, usd: +team.usd, rate: +team.rate, dl: +team.dl, dh: +team.dh };
+    S.guide = S.guide.filter(g => g.date !== e.date).concat([e]); const ok = await put('guide', e.date, e); if (!ok) return; teamMsg = t('publishedMsg', { date: fdate(e.date), g: jd(gRange(e)) }); render(false); },
+  verify: async id => { if (!guard()) return; if (isVer(id)) { S.verified = Object.assign({}, S.verified); delete S.verified[id]; await drop('verified', id); } else { S.verified = Object.assign({}, S.verified, { [id]: 1 }); await put('verified', id, { at: Date.now() }); } render(false); }
+};
+const IN = {
+  num: el => { const raw = el.value, c = cleanNum(raw); if (c !== raw) el.value = c; const k = el.dataset.k;
+    const w = document.getElementById('warn-' + (k.indexOf('team-') === 0 ? 'team' : k)); if (w) w.hidden = !badNum(raw);
+    if (k === 'qty') draft.qty = c;
+    else if (k === 'offerPrice') { offerPrice = c; const v = document.getElementById('vsg'); if (v) v.innerHTML = vsGuide(+c); const cb = document.getElementById('calcBox'); if (cb) cb.innerHTML = calcBox(L(offerFor), +c); }
+    else if (k === 'weight') { weightDraft = c; if (weighWarn) { weighWarn = false; const ww = document.getElementById('weighWarn'); if (ww) ww.remove(); } }
+    else if (k.indexOf('team-') === 0) { team[k.slice(5)] = c; teamMsg = ''; refreshTeam(); } },
+  loc: el => { draft.loc = el.value; },
+  acct: el => { acct[el.dataset.k] = el.value; acctMsg = ''; },
+  q: el => { q = el.value; const r = document.getElementById('results'); if (r) r.innerHTML = results(); }
+};
+function refreshTeam() { const p = document.getElementById('tprev'); if (p) p.innerHTML = teamPreview(); const ok = teamOk(); const b = document.getElementById('pubBtn'); if (b) b.disabled = !ok; const e = document.getElementById('teamErr'); if (e) e.hidden = ok; }
+const CH = {
+  photos: async el => { const files = Array.prototype.slice.call(el.files || []); el.value = '';
+    const mx = maxPhotos(), bad = files.filter(f => !okType(f)), good = files.filter(okType), take = good.slice(0, Math.max(mx - draft.photos.length, 0));
+    draft.photoErr = bad.length ? t('photoBad', { names: bad.map(f => f.name).join(', ') }) : good.length > take.length ? t('photoMax').replace('6', String(mx)) : '';
+    draft.uploading += take.length; render(false);
+    for (const f of take) { try { const p = await preparePhoto(f); if (p) draft.photos.push(p); else draft.photoErr = t('photoUpFail'); } catch (e) { draft.photoErr = t('photoUpFail'); } draft.uploading--; scheduleRender(); } },
+  scale: async el => { const f = el.files && el.files[0]; el.value = ''; if (!f || !okType(f)) return; try { scaleDraft = await preparePhoto(f); } catch (e) {} render(false); },
+  unit: el => { draft.unit = el.value; render(false); const x = document.getElementById('qty'); if (x) x.focus(); },
+  wunit: el => { weightUnit = el.value; render(false); const w = document.getElementById('wgt'); if (w) w.focus(); },
+  area: el => { draft.area = el.value; }, date: el => { draft.date = el.value; }, slot: el => { draft.slot = el.value; },
+  fArea: el => { fArea = el.value; const r = document.getElementById('results'); if (r) r.innerHTML = results(); },
+  acctArea: el => { acct.area = el.value; },
+  demoUser: el => { const id = el.value; if (!DEMO[id]) return; ME = id; saveLocal(); draft = newDraft(); offerFor = null; menuOpen = false; const v = curView();
+    const ok = DEMO[id].role === 'buyer' ? BUYER_V.includes(v) : SELLER_V.includes(v); if (ok) render(false); else go(DEMO[id].role === 'buyer' ? 'buyer' : 'seller'); },
+  teamDate: el => { team.date = el.value; teamMsg = ''; refreshTeam(); }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (menuOpen && !e.target.closest('.menu') && !e.target.closest('.bell')) { menuOpen = false; if (!b) { render(false); return; } }
+  if (!b) return; const a = b.dataset.act; if (ACT[a]) { e.preventDefault(); ACT[a](b.dataset.id, b); }
+});
+document.addEventListener('input', e => { const f = e.target.dataset && e.target.dataset.f; if (f && IN[f]) IN[f](e.target); });
+document.addEventListener('change', e => { const c = e.target.dataset && e.target.dataset.c; if (c && CH[c]) CH[c](e.target); });
+document.addEventListener('submit', e => e.preventDefault());
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) { menuOpen = false; render(false); } });
+setInterval(() => { if (!menuOpen) scheduleRender(); }, 30000);
+render(false);
+
+/* ---------- shared marketplace: sign in with the viewer's Claude account ---------- */
+function startShared() {
+  const s = SHARED; MODE = 'shared'; DB = s.db; USER = s.user; ASSETS = s.assets; ME = s.id; CAN_EDIT = s.canEdit; READ_ONLY = s.readOnly; meName = s.meName;
+  Object.assign(S, { listings: [], offers: [], ratings: [], profiles: {}, verified: {}, guide: [], seen: { seller: 0, buyer: 0 } });
+  draft = newDraft(); acct = null; loading = true; unreachable = false;
+  const got = { listings: 0, offers: 0, ratings: 0, profiles: 0, verified: 0, guide: 0 };
+  const timer = setTimeout(() => { if (loading && MODE === 'shared') { unreachable = true; scheduleRender(); } }, 10000);
+  const done = k => { got[k] = 1; if (Object.keys(got).every(x => got[x])) { loading = false; unreachable = false; clearTimeout(timer); } };
+  const listen = (key, query, fill) => unsubs.push(query.onSnapshot(s2 => { if (MODE !== 'shared') return; fill(s2); if (!s2.metadata.fromCache) done(key); scheduleRender(); }, () => { done(key); scheduleRender(); }));
+  const rows = s2 => s2.docs.filter(d => d.exists).map(d => Object.assign({ id: d.id }, d.data()));
+  listen('listings', DB.collection('listings').orderBy('created', 'desc').limit(500), s2 => { S.listings = rows(s2); });
+  listen('offers', DB.collection('offers').orderBy('created', 'desc').limit(1000), s2 => { S.offers = rows(s2); });
+  listen('ratings', DB.collection('ratings').limit(2000), s2 => { S.ratings = rows(s2); });
+  listen('profiles', DB.collection('profiles').limit(1000), s2 => { const m = {}; s2.docs.forEach(d => { if (d.exists) m[d.id] = d.data(); }); S.profiles = m; });
+  listen('verified', DB.collection('verified').limit(1000), s2 => { const m = {}; s2.docs.forEach(d => { if (d.exists) m[d.id] = 1; }); S.verified = m; });
+  listen('guide', DB.collection('guide').limit(400), s2 => { S.guide = rows(s2).filter(g => g.date && g.usd > 0 && g.rate > 0); });
+  unsubs.push(DB.doc('data/users/' + ME + '/state').onSnapshot(d => { if (MODE !== 'shared') return; const sn = d.exists && d.data() && d.data().seen; if (sn) S.seen = Object.assign({ seller: 0, buyer: 0 }, sn); scheduleRender(); }, () => {}));
+}
+function stopShared() {
+  unsubs.forEach(u => { try { u(); } catch (e) {} }); unsubs = [];
+  MODE = 'local'; DB = null; CAN_EDIT = true; READ_ONLY = false; loading = false; unreachable = false;
+  Object.assign(S, { listings: P.listings, offers: P.offers, ratings: P.ratings || [], profiles: Object.assign({}, DEMO), verified: P.verified, guide: P.guide, seen: P.seen });
+  ME = P.user && DEMO[P.user] ? P.user : null; draft = newDraft(); acct = null;
+}
+(async () => {
+  if (!window.claude || typeof window.claude.use !== 'function') return;
+  let db, user, assets;
+  try { [db, user, assets] = await Promise.all([window.claude.use('db'), window.claude.use('user'), window.claude.use('assets')]); } catch (e) { return; }
+  if (!db || !user) return;
+  let id = null; try { id = await user.id(); } catch (e) {} if (!id) return;
+  const s = { db: db, user: user, assets: assets || null, id: id, canEdit: false, readOnly: false, meName: '' };
+  try { s.canEdit = !!(await user.canEdit()); } catch (e) {}
+  try { s.readOnly = (await user.can('data.write')) === false; } catch (e) {}
+  try { const m = await user.me(); s.meName = (m && m.name) || ''; } catch (e) {}
+  SHARED = s;
+  if (P.practice) { render(false); return; }
+  startShared(); render(false);
+})();
+
+})();
+</script>
+</body>
+</html>
