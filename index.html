@@ -402,6 +402,10 @@ const DEMO = {
 const COLLECTOR = { en: 'Abu Ahmad', ar: 'أبو أحمد' };
 const WD = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ar: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'] };
 const MO = { en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], ar: ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'] };
+/* ===== DEMO MARKET PRICES =====
+   To change the price shown on the demo (GitHub) for everyone, add a new line at the top of this list, e.g.
+   { date: '2026-12-08', lo: 160, hi: 185, n: 6, src: 'local' },
+   date = YYYY-MM-DD, lo = lowest dealer price (JD per ton), hi = highest dealer price, n = number of dealers asked. */
 const REAL_GUIDE = [
   { date: '2026-12-05', usd: 399, rate: 0.709, dl: 34, dh: 41, src: 'BigMint' },
   { date: '2026-12-01', usd: 403, rate: 0.709, dl: 34, dh: 41, src: 'BigMint' },
@@ -412,7 +416,7 @@ const REAL_GUIDE = [
 /* ---------- local (demo) storage ---------- */
 function freshLocal(lang) { return { v: 2, lang: lang || 'en', user: null, listings: [], offers: [], ratings: [], guide: REAL_GUIDE.map(g => Object.assign({}, g)), verified: { 'demo-fa': 1, 'demo-rb': 1, 'demo-dc': 1 }, seen: { seller: 0, buyer: 0 } }; }
 function loadLocal() {
-  try { const r = localStorage.getItem(K); if (r) { const o = JSON.parse(r); if (o && o.v === 2) { if (!Array.isArray(o.ratings)) o.ratings = []; return o; } }
+  try { const r = localStorage.getItem(K); if (r) { const o = JSON.parse(r); if (o && o.v === 2) { if (!Array.isArray(o.ratings)) o.ratings = []; if (!Array.isArray(o.guide)) o.guide = []; REAL_GUIDE.forEach(g => { if (!o.guide.some(x => x.date === g.date)) o.guide.push(g); }); return o; } }
     const old = localStorage.getItem(KV1); if (old) { const o = JSON.parse(old); return freshLocal(o && o.lang); } } catch (e) {}
   return freshLocal();
 }
@@ -883,7 +887,7 @@ function teamOk() { const lo = +team.lo, hi = +team.hi, n = +team.n; return lo >
 function teamPreview() { const ok = teamOk(), g = { lo: +team.lo, hi: +team.hi, n: Math.round(+team.n) };
   return `<p style="font-weight:600;color:var(--green)">${t('guideOn', { date: fdate(team.date) })}</p><p class="hint">${lb(MAT.steel)}</p><p class="price">${ok ? jd(gRange(g)) : '—'} <small>${t('perTon')}</small></p><p class="hint" style="font-size:13px">${t('fromDealersShort', { n: ok ? g.n : '—' })}</p>`; }
 V.team = () => {
-  if ((MODE === 'shared' && !CAN_EDIT) || AS_USER || (SHARED && !SHARED.canEdit)) return { area: 'team', html: `<div class="wrap"><div class="empty"><p>${t('teamOnly')}</p><a class="btn" href="#home">${t('navBack')}</a></div></div>` };
+  if ((MODE === 'shared' && !CAN_EDIT) || (AS_USER && OWNER()) || (SHARED && !SHARED.canEdit)) return { area: 'team', html: `<div class="wrap"><div class="empty"><p>${t('teamOnly')}</p><a class="btn" href="#home">${t('navBack')}</a></div></div>` };
   if (!team) { const g = gLatest(); team = { date: isoD(new Date()), lo: isLocalG(g) ? String(g.lo) : '', hi: isLocalG(g) ? String(g.hi) : '', n: isLocalG(g) && g.n ? String(g.n) : '' }; }
   const ok = teamOk();
   const field = (k, lab, hint) => `<div class="stack g8"><label class="lbl" for="t-${k}" style="margin:0">${lab}</label><input id="t-${k}" type="text" inputmode="decimal" autocomplete="off" value="${esc(team[k])}" data-f="num" data-k="team-${k}" style="max-width:240px">${hint ? `<p class="hint">${hint}</p>` : ''}</div>`;
