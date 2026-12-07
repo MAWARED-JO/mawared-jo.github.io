@@ -146,6 +146,16 @@ dl.rc dt{color:var(--muted)}dl.rc dd{margin:0;text-align:end}
 @media(max-width:600px){.wrap{padding-inline:16px}.menu{inset-inline-end:16px}.card{padding:18px}.price{font-size:26px}}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop 1.6s ease-out}@keyframes pop{0%{box-shadow:0 0 0 4px var(--amber-bg);background:var(--amber-bg)}100%{box-shadow:0 0 0 0 transparent}}}
 </style>
+<script>
+/* ===== MAWARED LIVE MARKETPLACE SETTINGS (Firebase) =====
+   1. Paste your Firebase web app settings (Project settings > Your apps > firebaseConfig) between the braces.
+   2. Put the Google email address(es) of the Mawared team in MAWARED_TEAM: they can publish the market guide and verify buyers.
+   Leave MAWARED_FIREBASE empty to run the website in demo mode. */
+window.MAWARED_FIREBASE = {
+
+};
+window.MAWARED_TEAM = ["your-team-email@gmail.com"];
+</script>
 </head>
 <body>
 <div id="app"><p style="padding:24px">Loading Mawared…</p></div>
@@ -169,7 +179,7 @@ how1t:'List your scrap', how1:'Add photos, the material and an estimated quantit
 how2t:'Compare offers', how2:'Verified buyers send a price per ton, shown next to today’s market guide.',
 how3t:'Pickup and weighing', how3:'A Mawared partner collector comes to your site at the time you chose and weighs the load.',
 how4t:'Confirm and get paid', how4:'Both sides confirm the weight, and you get a digital receipt with the payment.',
-footCopy:'© 2026 Mawared · Amman, Jordan', footTeam:'Team: market guide', asUser:'View as a normal user', asOwner:'Back to owner view', rating1:'1 rating', ratingsN:'{n} ratings', noRatings:'No ratings yet', rateAsk:'How was your deal with {name}? Rate them:', youRated:'You rated {name} {s} ★. Thank you!', starsN:'{n} stars', sendMgr:'Send to manager (WhatsApp)', globalNow:'Global price: ${usd} per ton (HMS 1&2 80:20, delivered to Turkey)', localGuide:'Mawared guide for Jordan: {g}', calcTitle:'Cost calculator', calcScrap:'Scrap ({q} × {p} per ton)', calcFee:'Mawared fee ({r}% of the scrap price)', calcTotal:'Estimated total', calcNote:'Final amounts use the weight confirmed at pickup. The Mawared fee is paid by the buyer.', sellerNoFee:'Sellers pay no fee: you receive the full price.', feeLine:'Mawared fee: {f}', monthBill:'Your Mawared bill this month: {f} for {q} confirmed. It is billed at the end of the month.', updatedOn:'updated {date}', footDemo:'Demo data is saved in this browser only.',
+footCopy:'© 2026 Mawared · Amman, Jordan', footTeam:'Team: market guide', asUser:'View as a normal user', asOwner:'Back to owner view', rating1:'1 rating', ratingsN:'{n} ratings', noRatings:'No ratings yet', rateAsk:'How was your deal with {name}? Rate them:', youRated:'You rated {name} {s} ★. Thank you!', starsN:'{n} stars', sendMgr:'Send to manager (WhatsApp)', globalNow:'International price: ${usd} per ton (HMS 1&2 80:20, scrap imports to Turkey)', localGuide:'Mawared guide for Jordan: {g}', calcTitle:'Cost calculator', calcScrap:'Scrap ({q} × {p} per ton)', calcFee:'Mawared fee ({r}% of the scrap price)', calcTotal:'Estimated total', calcNote:'Final amounts use the weight confirmed at pickup. The Mawared fee is paid by the buyer.', sellerNoFee:'Sellers pay no fee: you receive the full price.', gTitle:'Live marketplace', gDesc:'Sign in with your Google account to list scrap, send offers and see everyone’s listings.', gBtn:'Sign in with Google', orDemo:'Or try Mawared with a demo account', gLoading:'Connecting to the live marketplace…', gFail:'Couldn’t connect to the live marketplace. Check your internet connection and reload the page.', gSigned:'You’re signed in with Google. Create your Mawared account once to start.', gFoot:'Sign in with Google to use the live marketplace.', gDemoNote:'Demo accounts are for trying Mawared: their data stays in this browser only.', gErr:'Sign-in didn’t work. Please try again.', jordanNow:'Scrap steel price in Jordan: {g}', fromDealers:'Based on prices from {n} local scrap dealers, updated {date}', estIntl:'Estimated from the international scrap price until local dealer prices are published, updated {date}', mwAvg:'Average price in completed Mawared deals (last 30 days): {p} per ton from {n} deals', mwAvg1:'Average price in completed Mawared deals (last 30 days): {p} per ton from 1 deal', localLine:'Collected by the Mawared team from {n} local scrap dealers and yards.', estLineG:'Estimated from the international scrap price. It will be replaced by local dealer prices once the team publishes them.', dealersN:'{n} local dealers', loL:'Lowest price offered by local dealers (JD per ton)', hiL:'Highest price offered by local dealers (JD per ton)', nL:'Number of dealers asked', nHint:'Call at least 5 scrap dealers or yards (for example in Sahab, Marka and Zarqa) and ask what they pay per ton for clean rebar offcuts.', fromDealersShort:'From {n} local dealers', basedOn:'Based on the international price (${usd} per ton, scrap imports to Turkey), updated {date}', feeLine:'Mawared fee: {f}', monthBill:'Your Mawared bill this month: {f} for {q} confirmed. It is billed at the end of the month.', updatedOn:'updated {date}', footDemo:'Demo data is saved in this browser only.',
 footPhotos:'Photos couldn’t be saved after reload: browser storage is full.',
 reset:'Reset demo', resetAsk:'Delete all listings, offers and receipts?', resetYes:'Yes, reset', cancel:'Cancel',
 gm:'Good morning', ga:'Good afternoon', ge:'Good evening',
@@ -221,15 +231,15 @@ offerSent:'Offer sent to {name}. It stays open for 24 hours.',
 myTitle:'My offers', secAction:'Needs your action', secPickups:'Accepted · pickups', secOpen:'Open offers', secDone:'Completed', secClosed:'Closed',
 noMyOffers:'You haven’t sent any offers yet.', confirmAsk:'The collector recorded {w} t. Confirm to complete the deal.', confirmBtn:'Confirm {w} t',
 youPay:'You pay {v}', receiptNo:'Receipt {no}',
-teamTitle:'Daily market guide', teamSub:'Enter the global benchmark once a day. Mawared turns it into a local guide in JD and every page shows it straight away.',
+teamTitle:'Market guide from local dealers', teamSub:'Enter the prices local scrap dealers pay, once or twice a week. Mawared publishes them as the guide price in JD and every page shows it straight away.',
 entry:'Entry · Steel / rebar', date:'Date', usdL:'Global benchmark: HMS 1&2 80:20 scrap, CFR Turkey (USD per ton)',
 usdHint:'Use the latest daily price from a scrap market report (for example BigMint or SteelOrbis), or the LME Steel Scrap CFR Turkey (Platts) closing price.',
 rateL:'Exchange rate (JD per 1 USD)', rateHint:'The dinar is pegged to the US dollar, so this rarely changes.',
 discL:'Local discount (%)', from:'From', to:'to', discHint:'Covers transport to the buyer, sorting and the buyer’s margin. It is an assumption until you check it against prices real Jordanian buyers pay.',
-teamErr:'Check the numbers: they must be positive, and “from” must not be above “to”.', publish:'Publish guide',
+teamErr:'Check the numbers: prices must be positive, the lowest must not be above the highest, and at least one dealer must be asked.', publish:'Publish guide',
 publishedMsg:'Published for {date}: {g} per ton. The seller dashboard, offers and buyer pages show it now.',
 preview:'What sellers and buyers see', guideOn:'Market guide · {date}', benchShort:'Global benchmark: ${usd} per ton (HMS 1&2 80:20, CFR Turkey)',
-history:'Recent entries', hDate:'Date', hGlobal:'Global', hLocal:'Local guide', sampleTag:'sample',
+history:'Recent entries', hDate:'Date', hGlobal:'Source', hLocal:'Local guide', sampleTag:'sample',
 nOffer:'{buyer} offered {p} per ton for {item}', nConfirmed:'{buyer} confirmed {w} t. Receipt {no} is ready.', nNew:'New listing: {item} in {area}',
 nAccepted:'Your offer for {item} was accepted. Pickup {date}, {slot}.', nDeclined:'Your offer for {item} was not accepted.',
 nWeigh:'{item}: {w} t recorded at pickup. Please confirm.', nRemoved:'{item} was removed by the seller.',
@@ -251,7 +261,7 @@ how1t:'أعلن عن الخردة', how1:'أضف الصور ونوع الماد�
 how2t:'قارن العروض', how2:'يرسل المشترون الموثّقون سعرًا للطن، ويظهر بجانبه دليل أسعار اليوم.',
 how3t:'الاستلام والوزن', how3:'يأتي جامع شريك من موارد إلى موقعك في الوقت الذي اخترته ويزن الحمولة.',
 how4t:'أكِّد واستلم أموالك', how4:'يؤكد الطرفان الوزن، وتحصل على إيصال رقمي مع الدفعة.',
-footCopy:'© 2026 موارد · عمّان، الأردن', footTeam:'فريق موارد: دليل الأسعار', asUser:'اعرض كمستخدم عادي', asOwner:'العودة إلى عرض المالك', rating1:'تقييم واحد', ratingsN:'{n} تقييمات', noRatings:'لا تقييمات بعد', rateAsk:'كيف كانت صفقتك مع {name}؟ قيّمه:', youRated:'قيّمت {name} بـ {s} ★. شكرًا لك!', starsN:'{n} نجوم', sendMgr:'أرسل للمدير (واتساب)', globalNow:'السعر العالمي: {usd} دولار للطن (HMS 1&2 80:20 تسليم تركيا)', localGuide:'دليل موارد للأردن: {g}', calcTitle:'حاسبة التكلفة', calcScrap:'الخردة ({q} × {p} للطن)', calcFee:'عمولة موارد ({r}% من سعر الخردة)', calcTotal:'المجموع التقديري', calcNote:'تُحسب المبالغ النهائية حسب الوزن المؤكد عند الاستلام. يدفع المشتري عمولة موارد.', sellerNoFee:'لا يدفع البائع أي عمولة: تحصل على السعر كاملًا.', feeLine:'عمولة موارد: {f}', monthBill:'فاتورة موارد لهذا الشهر: {f} عن {q} مؤكدة، وتُدفع في نهاية الشهر.', updatedOn:'آخر تحديث {date}', footDemo:'بيانات العرض محفوظة في هذا المتصفح فقط.',
+footCopy:'© 2026 موارد · عمّان، الأردن', footTeam:'فريق موارد: دليل الأسعار', asUser:'اعرض كمستخدم عادي', asOwner:'العودة إلى عرض المالك', rating1:'تقييم واحد', ratingsN:'{n} تقييمات', noRatings:'لا تقييمات بعد', rateAsk:'كيف كانت صفقتك مع {name}؟ قيّمه:', youRated:'قيّمت {name} بـ {s} ★. شكرًا لك!', starsN:'{n} نجوم', sendMgr:'أرسل للمدير (واتساب)', globalNow:'السعر العالمي: {usd} دولار للطن (HMS 1&2 80:20، واردات الخردة إلى تركيا)', localGuide:'دليل موارد للأردن: {g}', calcTitle:'حاسبة التكلفة', calcScrap:'الخردة ({q} × {p} للطن)', calcFee:'عمولة موارد ({r}% من سعر الخردة)', calcTotal:'المجموع التقديري', calcNote:'تُحسب المبالغ النهائية حسب الوزن المؤكد عند الاستلام. يدفع المشتري عمولة موارد.', sellerNoFee:'لا يدفع البائع أي عمولة: تحصل على السعر كاملًا.', gTitle:'السوق المباشرة', gDesc:'سجّل الدخول بحساب Google لنشر الخردة وإرسال العروض ورؤية إعلانات الجميع.', gBtn:'تسجيل الدخول عبر Google', orDemo:'أو جرّب موارد بحساب تجريبي', gLoading:'جارٍ الاتصال بالسوق المباشرة…', gFail:'تعذّر الاتصال بالسوق المباشرة. تحقّق من اتصالك بالإنترنت وأعد تحميل الصفحة.', gSigned:'أنت مسجّل الدخول بحساب Google. أنشئ حسابك في موارد مرة واحدة للبدء.', gFoot:'سجّل الدخول عبر Google لاستخدام السوق المباشرة.', gDemoNote:'الحسابات التجريبية لتجربة موارد فقط: تبقى بياناتها في هذا المتصفح.', gErr:'لم ينجح تسجيل الدخول. حاول مرة أخرى.', jordanNow:'سعر خردة الحديد في الأردن: {g}', fromDealers:'بناءً على أسعار {n} من تجّار الخردة المحليين، آخر تحديث {date}', estIntl:'تقدير من السعر العالمي للخردة إلى أن تُنشر أسعار التجّار المحليين، آخر تحديث {date}', mwAvg:'متوسط السعر في صفقات موارد المكتملة (آخر 30 يومًا): {p} للطن من {n} صفقات', mwAvg1:'متوسط السعر في صفقات موارد المكتملة (آخر 30 يومًا): {p} للطن من صفقة واحدة', localLine:'جمعه فريق موارد من {n} من تجّار وساحات الخردة المحليين.', estLineG:'تقدير من السعر العالمي للخردة، ويُستبدل بأسعار التجّار المحليين عند نشرها.', dealersN:'{n} تجّار محليين', loL:'أقل سعر عرضه التجّار المحليون (دينار للطن)', hiL:'أعلى سعر عرضه التجّار المحليون (دينار للطن)', nL:'عدد التجّار الذين سُئلوا', nHint:'اتصل بخمسة تجّار أو ساحات خردة على الأقل (مثلًا في سحاب وماركا والزرقاء) واسأل كم يدفعون للطن من قصاصات حديد التسليح النظيفة.', fromDealersShort:'من {n} تجّار محليين', basedOn:'مبني على السعر العالمي ({usd} دولار للطن، واردات الخردة إلى تركيا)، آخر تحديث {date}', feeLine:'عمولة موارد: {f}', monthBill:'فاتورة موارد لهذا الشهر: {f} عن {q} مؤكدة، وتُدفع في نهاية الشهر.', updatedOn:'آخر تحديث {date}', footDemo:'بيانات العرض محفوظة في هذا المتصفح فقط.',
 footPhotos:'تعذّر حفظ الصور بعد إعادة التحميل: مساحة التخزين في المتصفح ممتلئة.',
 reset:'إعادة ضبط العرض', resetAsk:'حذف كل الإعلانات والعروض والإيصالات؟', resetYes:'نعم، أعد الضبط', cancel:'إلغاء',
 gm:'صباح الخير', ga:'مساء الخير', ge:'مساء الخير',
@@ -303,15 +313,15 @@ offerSent:'تم إرسال العرض إلى {name}. يبقى مفتوحًا ل�
 myTitle:'عروضي', secAction:'يحتاج إلى إجراء منك', secPickups:'مقبولة · مواعيد الاستلام', secOpen:'عروض مفتوحة', secDone:'مكتملة', secClosed:'مغلقة',
 noMyOffers:'لم ترسل أي عروض بعد.', confirmAsk:'سجّل الجامع {w} طن. أكِّد لإتمام الصفقة.', confirmBtn:'أكِّد {w} طن',
 youPay:'تدفع {v}', receiptNo:'إيصال {no}',
-teamTitle:'دليل الأسعار اليومي', teamSub:'أدخل المؤشر العالمي مرة واحدة يوميًا. يحوّله موارد إلى دليل محلي بالدينار ويظهر فورًا في كل الصفحات.',
+teamTitle:'دليل الأسعار من التجّار المحليين', teamSub:'أدخل الأسعار التي يدفعها تجّار الخردة المحليون مرة أو مرتين أسبوعيًا. ينشرها موارد كسعر استرشادي بالدينار ويظهر فورًا في كل الصفحات.',
 entry:'الإدخال · حديد / تسليح', date:'التاريخ', usdL:'المؤشر العالمي: خردة HMS 1&2 80:20 تسليم تركيا (دولار للطن)',
 usdHint:'استخدم آخر سعر يومي من تقرير لسوق الخردة (مثل BigMint أو SteelOrbis)، أو سعر إغلاق LME Steel Scrap CFR Turkey (Platts).',
 rateL:'سعر الصرف (دينار لكل دولار)', rateHint:'الدينار مربوط بالدولار، لذلك نادرًا ما يتغير هذا الرقم.',
 discL:'الخصم المحلي (%)', from:'من', to:'إلى', discHint:'يغطي النقل إلى المشتري والفرز وهامش المشتري. يبقى افتراضًا إلى أن تقارنه بما يدفعه المشترون في الأردن فعلًا.',
-teamErr:'تحقق من الأرقام: يجب أن تكون موجبة، وألا تكون قيمة «من» أكبر من «إلى».', publish:'انشر الدليل',
+teamErr:'تحقّق من الأرقام: يجب أن تكون الأسعار موجبة، وألا يزيد الأقل عن الأعلى، وأن يُسأل تاجر واحد على الأقل.', publish:'انشر الدليل',
 publishedMsg:'تم النشر ليوم {date}: {g} للطن. يظهر الآن في لوحة البائع وصفحات العروض والمشتري.',
 preview:'ما يراه البائعون والمشترون', guideOn:'دليل الأسعار · {date}', benchShort:'المؤشر العالمي: {usd} دولارًا للطن (HMS 1&2 80:20، تسليم تركيا)',
-history:'الإدخالات الأخيرة', hDate:'التاريخ', hGlobal:'العالمي', hLocal:'الدليل المحلي', sampleTag:'تجريبي',
+history:'الإدخالات الأخيرة', hDate:'التاريخ', hGlobal:'المصدر', hLocal:'الدليل المحلي', sampleTag:'تجريبي',
 nOffer:'قدّم {buyer} عرضًا بسعر {p} للطن على {item}', nConfirmed:'أكّد {buyer} وزن {w} طن. الإيصال {no} جاهز.', nNew:'إعلان جديد: {item} في {area}',
 nAccepted:'تم قبول عرضك على {item}. الاستلام {date}، {slot}.', nDeclined:'لم يُقبل عرضك على {item}.',
 nWeigh:'{item}: سُجّل {w} طن عند الاستلام. يرجى التأكيد.', nRemoved:'أزال البائع {item}.',
@@ -419,7 +429,7 @@ let SHARED = null, unsubs = [];
 let MODE = 'local', DB = null, USER = null, ASSETS = null, CAN_EDIT = true, READ_ONLY = false, loading = false, unreachable = false, meName = '';
 /* owner can preview the site exactly as a normal seller or buyer sees it */
 let AS_USER = false; try { AS_USER = localStorage.getItem('mawared-as-user') === '1'; } catch (e) {}
-const OWNER = () => (SHARED ? !!SHARED.canEdit : true);
+const OWNER = () => !!(SHARED && SHARED.canEdit);
 const S = { lang: P.lang, listings: P.listings, offers: P.offers, ratings: P.ratings || [], profiles: Object.assign({}, DEMO), verified: P.verified, guide: P.guide, seen: P.seen };
 let ME = P.user && DEMO[P.user] ? P.user : null;
 
@@ -461,10 +471,16 @@ const expLabel = o => { const left = DAY - (Date.now() - (o.updated || o.created
 const gSorted = () => S.guide.slice().sort((a, b) => (a.date < b.date ? 1 : -1));
 const gLatest = () => gSorted()[0];
 const gAt = iso => gSorted().find(g => g.date <= iso) || gLatest();
-const gBounds = g => { const j = g.usd * g.rate; return [Math.round(j * (1 - g.dh / 100)), Math.round(j * (1 - g.dl / 100))]; };
+const isLocalG = g => !!(g && g.lo > 0 && g.hi > 0);
+/* local guide = lowest-highest price from local dealers; older entries were estimated from the international price */
+const gBounds = g => { if (isLocalG(g)) return [Math.round(g.lo), Math.round(g.hi)]; const j = g.usd * g.rate; return [Math.round(j * (1 - g.dh / 100)), Math.round(j * (1 - g.dl / 100))]; };
 const gRange = g => { const b = gBounds(g); return b[0] + '–' + b[1]; };
 const gMid = g => { const b = gBounds(g); return Math.round((b[0] + b[1]) / 2); };
-const srcName = g => (g.src ? g.src : t('teamSrc'));
+const srcName = g => (isLocalG(g) ? t('dealersN', { n: g.n || 0 }) : g.src ? g.src : t('teamSrc'));
+/* average price per ton in completed steel deals on Mawared in the last 30 days */
+function dealAvg() { const since = Date.now() - 30 * DAY; let tons = 0, val = 0, n = 0;
+  S.listings.forEach(l => { if (l.status !== 'done' || l.mat !== 'steel' || !(l.doneAt >= since)) return; const o = S.offers.find(x => x.lid === l.id && x.status === 'accepted'); if (!o || !(o.price > 0)) return; const w = +l.weight || 0; if (!(w > 0)) return; tons += w; val += w * o.price; n++; });
+  return n ? { avg: Math.round(val / tons), n: n } : null; }
 function vsGuide(price) { const g = gLatest(); if (!g || !(price > 0)) return ''; const b = gBounds(g);
   if (price < b[0]) return `<span class="badge b-amber">${t('belowG', { p: Math.round((b[0] - price) / b[0] * 100) })}</span>`;
   if (price > b[1]) return `<span class="badge b-blue">${t('aboveG', { p: Math.round((price - b[1]) / b[1] * 100) })}</span>`;
@@ -589,7 +605,7 @@ function header(area) {
   return `<header class="top"><div class="wrap"><a class="logo" href="#home">${I.logo()}${t('brand')}</a><nav class="nav" aria-label="Main">${nav}</nav><div class="tools"><button type="button" class="btn sm pill" data-act="lang" lang="${S.lang === 'en' ? 'ar' : 'en'}">${S.lang === 'en' ? 'العربية' : 'English'}</button>${bell}${chip}</div></div></header>`;
 }
 function footer() {
-  const mode = MODE === 'shared' ? t('sharedOn') : (photosNote ? `<span class="err">${t('footPhotos')}</span>` : SHARED ? t('practiceOnT') : t('demoOn'));
+  const mode = MODE === 'shared' ? t('sharedOn') : (!SHARED && !ME && fbConfigured()) ? t('gFoot') : (photosNote ? `<span class="err">${t('footPhotos')}</span>` : SHARED ? t('practiceOnT') : t('demoOn'));
   return `<footer class="foot"><div class="wrap"><span>${t('footCopy')}${OWNER() ? (AS_USER ? ` · <button type="button" class="lnk" data-act="asOwner">${t('asOwner')}</button>` : ` · <a href="#team">${t('footTeam')}</a> · <button type="button" class="lnk" data-act="asUser">${t('asUser')}</button>`) : ''}</span><span class="btns" style="align-items:center"><span>${mode}</span>${SHARED && MODE === 'shared' ? `<button type="button" class="btn sm" data-act="practiceOn">${t('practiceTitle')}</button>` : ''}${MODE === 'local' ? (resetAsk ? `<span>${t('resetAsk')}</span><button type="button" class="btn sm" data-act="resetNo">${t('cancel')}</button><button type="button" class="btn sm pri" data-act="resetYes">${t('resetYes')}</button>` : `<button type="button" class="btn sm" data-act="reset">${t('reset')}</button>`) : ''}</span></div></footer>`;
 }
 function practiceBar() {
@@ -620,14 +636,44 @@ function guideCard() {
   const btn = (x, k) => `<button type="button" class="opt pill" style="flex:1;padding:0 8px;font-size:13px" aria-pressed="${i === k}" data-act="gday" data-id="${k}">${sdate(x.date)}</button>`;
   return `<section class="card stack g8" aria-labelledby="gT"><h2 id="gT" style="display:flex;gap:8px;align-items:center;font-size:15px;color:var(--green)">${I.trend()}${t('guideTitle')}</h2>
   <div class="btns" style="gap:6px;flex-wrap:nowrap" role="group" aria-label="${t('guideTitle')}">${list.map(btn).join('')}</div>
-  <p class="hint" style="margin-top:4px">${fdate(g.date)} · ${lb(MAT.steel)}</p><p style="font-weight:600;font-size:14px">${t('globalNow', { usd: num(g.usd) })} <span class="hint">· ${t('updatedOn', { date: sdate(g.date) })}</span></p>
-  <p class="price">${jd(gRange(g))} <small>${t('perTon')}</small></p><p class="hint" style="font-size:13px">${t('benchLine', { usd: num(g.usd), src: esc(srcName(g)), rate: String(+g.rate), dl: num(g.dl), dh: num(g.dh) })}</p></section>`;
+  <p class="hint" style="margin-top:4px">${fdate(g.date)} · ${lb(MAT.steel)}</p>
+  <p class="price">${jd(gRange(g))} <small>${t('perTon')}</small></p><p class="hint" style="font-size:13px">${isLocalG(g) ? t('localLine', { n: g.n || 0 }) : t('estLineG')}</p></section>`;
 }
 function calcBox(l, price) { if (!l || !(price > 0)) return ''; const tn = tonsOf(l), s = price * tn, f = FEE_RATE * s;
   return `<div class="calc stack g4"><p style="font-weight:700">${t('calcTitle')}</p><div class="sb"><span>${t('calcScrap', { q: qtyText(l), p: jd(num(price)) })}</span><span>${jd(money(s))}</span></div><div class="sb"><span>${t('calcFee', { r: num(FEE_RATE * 100) })}</span><span>${jd(money(f))}</span></div><div class="sb" style="font-weight:700;border-top:1px solid var(--line);padding-top:6px"><span>${t('calcTotal')}</span><span>${jd(money(s + f))}</span></div><p class="hint">${t('calcNote')}</p></div>`; }
 /* global benchmark shown at the top of the seller and buyer pages (tester T4) */
 function globalStrip() { const g = gLatest(); if (!g) return '';
-  return `<p class="flash" style="font-weight:500">${I.trend()}<span><strong>${t('globalNow', { usd: num(g.usd) })}</strong> · ${t('updatedOn', { date: sdate(g.date) })} · ${t('localGuide', { g: jd(gRange(g)) })} ${t('perTon')}</span></p>`; }
+  const d = dealAvg(), sub = isLocalG(g) ? t('fromDealers', { n: g.n || 0, date: sdate(g.date) }) : t('estIntl', { date: sdate(g.date) });
+  return `<p class="flash" style="font-weight:500">${I.trend()}<span class="stack g4"><strong style="font-size:17px">${t('jordanNow', { g: jd(gRange(g)) })} ${t('perTon')}</strong><span style="font-size:14px;opacity:.85">${sub}</span>${d ? `<span style="font-size:14px;opacity:.85">${t(d.n === 1 ? 'mwAvg1' : 'mwAvg', { p: jd(num(d.avg)), n: d.n })}</span>` : ''}</span></p>`; }
+/* ---------- live marketplace on Firebase (used when the page is hosted outside Claude, e.g. GitHub Pages) ---------- */
+const FBV = '10.12.2';
+let FB = null, fbMsg = '';
+const fbConfigured = () => { const c = window.MAWARED_FIREBASE; return !!(c && c.apiKey && c.projectId); };
+const loadScript = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+async function fbBoot() {
+  if (!fbConfigured()) return;
+  FB = { loading: true }; render(false);
+  try { for (const m of ['app', 'auth', 'firestore']) await loadScript(`https://www.gstatic.com/firebasejs/${FBV}/firebase-${m}-compat.js`); } catch (e) { FB = { failed: true }; render(false); return; }
+  const fb = window.firebase; if (!fb) { FB = { failed: true }; render(false); return; }
+  try { if (!fb.apps.length) fb.initializeApp(window.MAWARED_FIREBASE); } catch (e) { FB = { failed: true }; render(false); return; }
+  const db = fb.firestore(); try { db.settings({ ignoreUndefinedProperties: true }); } catch (e) {}
+  FB = { auth: fb.auth(), db: db };
+  try { await FB.auth.getRedirectResult(); } catch (e) {}
+  FB.auth.onAuthStateChanged(u => {
+    if (!u) { if (SHARED && SHARED.fb) { if (MODE === 'shared') stopShared(); SHARED = null; ME = null; } render(false); return; }
+    const team = (window.MAWARED_TEAM || []).map(x => String(x).trim().toLowerCase());
+    SHARED = { db: FB.db, user: null, assets: null, id: u.uid, canEdit: team.includes(String(u.email || '').toLowerCase()) || team.includes(String(u.uid).toLowerCase()), readOnly: false, meName: u.displayName || '', fb: true };
+    if (P.practice) { render(false); return; }
+    startShared(); render(false);
+  });
+  render(false);
+}
+function fbCard(withOr) {
+  if (SHARED || !fbConfigured()) return '';
+  if (FB && FB.failed) return `<p class="err" role="alert">${t('gFail')}</p>`;
+  if (!FB || !FB.auth) return `<p class="hint" role="status">${t('gLoading')}</p>`;
+  return `<section class="card stack g12"><h2>${t('gTitle')}</h2><p class="muted">${t('gDesc')}</p>${fbMsg ? `<p class="err" role="alert">${esc(fbMsg)}</p>` : ''}<button type="button" class="btn pri" style="align-self:flex-start" data-act="fbSignIn">${I.user()}${t('gBtn')}</button></section>${withOr ? `<h2>${t('orDemo')}</h2>` : ''}`;
+}
 const gateMsg = (k) => ({ area: 'account', html: `<div class="wrap"><div class="empty"><p>${t(k)}</p><a class="btn pri" href="#account">${t('openAccount')}</a></div></div>` });
 
 /* ---------- views ---------- */
@@ -653,10 +699,10 @@ V['sign-in'] = () => {
   if (MODE === 'shared') {
     if (signedIn()) return V.account();
     if (!acct) acct = { name: meName, company: '', role: intent || 'seller', area: 'amman' };
-    return { area: 'account', html: `<div class="wrap stack g20" style="max-width:720px">${flashBox()}<h1>${t('signInTitle')}</h1><p class="muted">${t('claudeSigned')}</p>${acctForm(t('acctSave'))}<p class="hint" style="margin-top:8px">${t('justTesting')}</p>${practiceCard()}</div>` };
+    return { area: 'account', html: `<div class="wrap stack g20" style="max-width:720px">${flashBox()}<h1>${t('signInTitle')}</h1><p class="muted">${t(SHARED && SHARED.fb ? 'gSigned' : 'claudeSigned')}</p>${acctForm(t('acctSave'))}<p class="hint" style="margin-top:8px">${t('justTesting')}</p>${practiceCard()}</div>` };
   }
   const card = id => { const p = DEMO[id]; return `<button type="button" class="role${p.role === (intent || 'seller') ? ' sel' : ''}" style="width:100%;text-align:start;background:var(--card);cursor:pointer" data-act="demoAs" data-id="${id}"><span class="ic">${p.role === 'seller' ? I.build() : I.factory()}</span><span class="stack grow"><strong style="font-size:18px">${txt(p.name)}</strong><span class="muted">${p.role === 'seller' ? t('roleS') : t('roleB')} · ${txt(p.company)} · ${lb(AREA[p.area])}</span></span>${I.chev()}</button>`; };
-  return { area: 'account', html: `<div class="wrap stack g20" style="max-width:720px">${flashBox()}<h1>${t('signInTitle')}</h1><p class="box">${t('demoNote')}</p><h2>${t('demoTitle')}</h2><div class="stack g12">${Object.keys(DEMO).map(card).join('')}</div></div>` };
+  return { area: 'account', html: `<div class="wrap stack g20" style="max-width:720px">${flashBox()}<h1>${t('signInTitle')}</h1>${fbCard(true)}<p class="box">${t(fbConfigured() ? 'gDemoNote' : 'demoNote')}</p><h2>${t('demoTitle')}</h2><div class="stack g12">${Object.keys(DEMO).map(card).join('')}</div></div>` };
 };
 function acctForm(btnLabel) {
   const a = acct, roleBtn = (r, k) => `<button type="button" class="opt" aria-pressed="${a.role === r}" data-act="acctRole" data-id="${r}">${t(k)}</button>`;
@@ -673,11 +719,11 @@ V.account = () => {
   const p = me();
   if (MODE === 'shared') {
     if (!acct) acct = { name: txt(p.name), company: txt(p.company), role: p.role, area: p.area };
-    return { area: 'account', html: `<div class="wrap stack g20" style="max-width:720px">${flashBox()}<h1>${t('acctTitle')}</h1><p class="muted">${verBadge(ME)}</p>${acctForm(t('acctUpdate'))}<p class="hint">${t('claudeOut')}</p>${practiceCard()}</div>` };
+    return { area: 'account', html: `<div class="wrap stack g20" style="max-width:720px">${flashBox()}<h1>${t('acctTitle')}</h1><p class="muted">${verBadge(ME)}</p>${acctForm(t('acctUpdate'))}${SHARED && SHARED.fb ? `<button type="button" class="btn" style="align-self:flex-start" data-act="signOut">${t('signOut')}</button>` : `<p class="hint">${t('claudeOut')}</p>`}${practiceCard()}</div>` };
   }
   return { area: 'account', html: `<div class="wrap stack g20" style="max-width:720px">${flashBox()}<h1>${t('acctTitle')}</h1>
     <section class="card stack g12"><div style="display:flex;gap:14px;align-items:center"><span class="av" style="width:56px;height:56px;font-size:18px">${esc(initials(txt(p.name)))}</span><div><strong style="font-size:19px">${esc(txt(p.name))}</strong><p class="muted">${p.role === 'buyer' ? t('roleB') : t('roleS')} · ${esc(txt(p.company))} · ${lb(AREA[p.area])}</p><p class="hint">${verBadge(ME)}</p></div></div>
-    <p class="box">${t('demoNote')}</p><div class="btns"><a class="btn pri" href="#${p.role === 'buyer' ? 'buyer' : 'seller'}">${p.role === 'buyer' ? t('navFind') : t('navHome')}</a><button type="button" class="btn" data-act="signOut">${t('signOut')}</button></div></section>
+    ${fbCard(false)}<p class="box">${t(fbConfigured() ? 'gDemoNote' : 'demoNote')}</p><div class="btns"><a class="btn pri" href="#${p.role === 'buyer' ? 'buyer' : 'seller'}">${p.role === 'buyer' ? t('navFind') : t('navHome')}</a><button type="button" class="btn" data-act="signOut">${t('signOut')}</button></div></section>
     <h2>${t('switchDemo')}</h2><div class="btns">${Object.keys(DEMO).filter(id => id !== ME).map(id => `<button type="button" class="btn sm" data-act="demoAs" data-id="${id}">${txt(DEMO[id].name)} · ${DEMO[id].role === 'seller' ? t('roleS') : t('roleB')}</button>`).join('')}</div></div>` };
 };
 V.seller = () => {
@@ -833,12 +879,12 @@ V['my-offers'] = () => {
   ${sec('secDone', done, o => { const l = L(o.lid); return row(o, `<span class="hint">${t('receiptNo', { no: '<span class="ltr">' + esc(l.receiptNo) + '</span>' })} · ${t('tonsN', { q: num(l.weight) })} · ${t('feeLine', { f: jd(money(FEE_RATE * l.weight * o.price)) })}</span>${rateBox(l, l.seller)}`, `<strong style="white-space:nowrap">${t('youPay', { v: jd(money(l.weight * o.price)) })}</strong>`); })}
   ${sec('secClosed', closed, o => row(o, '', `<span class="badge b-grey">${o.status === 'withdrawn' ? t('stWithdrawn') : o.status === 'declined' ? t('stDeclined') : t('expired')}</span>`))}</div>` };
 };
-function teamOk() { const u = +team.usd, r = +team.rate, a = +team.dl, b = +team.dh; return u > 0 && r > 0 && team.dl !== '' && team.dh !== '' && a >= 0 && b < 100 && a <= b && !!team.date; }
-function teamPreview() { const ok = teamOk(), g = { usd: +team.usd, rate: +team.rate, dl: +team.dl, dh: +team.dh };
-  return `<p style="font-weight:600;color:var(--green)">${t('guideOn', { date: fdate(team.date) })}</p><p class="hint">${lb(MAT.steel)}</p><p class="price">${ok ? jd(gRange(g)) : '—'} <small>${t('perTon')}</small></p><p class="hint" style="font-size:13px">${t('benchShort', { usd: ok ? num(g.usd) : '—' })}</p>`; }
+function teamOk() { const lo = +team.lo, hi = +team.hi, n = +team.n; return lo > 0 && hi > 0 && lo <= hi && n >= 1 && !!team.date; }
+function teamPreview() { const ok = teamOk(), g = { lo: +team.lo, hi: +team.hi, n: Math.round(+team.n) };
+  return `<p style="font-weight:600;color:var(--green)">${t('guideOn', { date: fdate(team.date) })}</p><p class="hint">${lb(MAT.steel)}</p><p class="price">${ok ? jd(gRange(g)) : '—'} <small>${t('perTon')}</small></p><p class="hint" style="font-size:13px">${t('fromDealersShort', { n: ok ? g.n : '—' })}</p>`; }
 V.team = () => {
-  if ((MODE === 'shared' && !CAN_EDIT) || AS_USER || !OWNER()) return { area: 'team', html: `<div class="wrap"><div class="empty"><p>${t('teamOnly')}</p><a class="btn" href="#home">${t('navBack')}</a></div></div>` };
-  if (!team) { const g = gLatest() || { usd: 400, rate: 0.709, dl: 34, dh: 41 }; team = { date: isoD(new Date()), usd: String(g.usd), rate: String(g.rate), dl: String(g.dl), dh: String(g.dh) }; }
+  if ((MODE === 'shared' && !CAN_EDIT) || AS_USER || (SHARED && !SHARED.canEdit)) return { area: 'team', html: `<div class="wrap"><div class="empty"><p>${t('teamOnly')}</p><a class="btn" href="#home">${t('navBack')}</a></div></div>` };
+  if (!team) { const g = gLatest(); team = { date: isoD(new Date()), lo: isLocalG(g) ? String(g.lo) : '', hi: isLocalG(g) ? String(g.hi) : '', n: isLocalG(g) && g.n ? String(g.n) : '' }; }
   const ok = teamOk();
   const field = (k, lab, hint) => `<div class="stack g8"><label class="lbl" for="t-${k}" style="margin:0">${lab}</label><input id="t-${k}" type="text" inputmode="decimal" autocomplete="off" value="${esc(team[k])}" data-f="num" data-k="team-${k}" style="max-width:240px">${hint ? `<p class="hint">${hint}</p>` : ''}</div>`;
   const hist = gSorted().slice(0, 6);
@@ -846,13 +892,12 @@ V.team = () => {
   return { area: 'team', html: `<div class="wrap stack g24">${flashBox()}<div class="stack g8"><h1>${t('teamTitle')}</h1><p class="muted" style="max-width:760px">${t('teamSub')}</p></div>
   <div class="cols"><form class="card mainc stack g20" novalidate><h2>${t('entry')}</h2>
     <div class="stack g8"><label class="lbl" for="t-date" style="margin:0">${t('date')}</label><input id="t-date" type="date" value="${esc(team.date)}" data-c="teamDate" style="max-width:240px"></div>
-    ${field('usd', t('usdL'), t('usdHint'))}${field('rate', t('rateL'), t('rateHint'))}
-    <fieldset class="stack g8"><legend class="lbl">${t('discL')}</legend><div style="display:flex;gap:10px;align-items:center"><label for="t-dl" class="hint">${t('from')}</label><input id="t-dl" type="text" inputmode="decimal" autocomplete="off" value="${esc(team.dl)}" data-f="num" data-k="team-dl" style="width:96px"><label for="t-dh" class="hint">${t('to')}</label><input id="t-dh" type="text" inputmode="decimal" autocomplete="off" value="${esc(team.dh)}" data-f="num" data-k="team-dh" style="width:96px"></div><p class="hint">${t('discHint')}</p></fieldset>
+    ${field('lo', t('loL'), '')}${field('hi', t('hiL'), '')}${field('n', t('nL'), t('nHint'))}
     <p class="err" id="warn-team" hidden>${t('numWarn')}</p><p class="err" id="teamErr" ${ok ? 'hidden' : ''}>${t('teamErr')}</p>
     <div class="btns" style="border-top:1px solid var(--line);padding-top:16px;align-items:center"><button type="button" class="btn pri" id="pubBtn" data-act="publish" ${ok ? '' : 'disabled'}>${t('publish')}</button></div>
     ${teamMsg ? `<p class="flash" role="status">${esc(teamMsg)}</p>` : ''}
   </form><div class="sidec"><section class="card stack g12" aria-labelledby="pvH"><h2 id="pvH" class="muted" style="font-size:15px">${t('preview')}</h2><div class="box stack g4" id="tprev" style="background:var(--card);border:1px solid var(--line);color:var(--ink)">${teamPreview()}</div></section>
-  <section class="card stack g8" aria-labelledby="hH"><h2 id="hH" class="muted" style="font-size:15px">${t('history')}</h2>${hist.length ? `<div class="hist"><div class="hint" style="font-weight:600"><span>${t('hDate')}</span><span>${t('hGlobal')}</span><span>${t('hLocal')}</span></div>${hist.map(g => `<div><span>${fdate(g.date)} <span class="badge b-grey">${esc(srcName(g))}</span></span><span class="ltr">$${num(g.usd)}</span><span>${jd(gRange(g))}</span></div>`).join('')}</div>` : `<p class="hint">${t('noGuide')}</p>`}</section></div></div>
+  <section class="card stack g8" aria-labelledby="hH"><h2 id="hH" class="muted" style="font-size:15px">${t('history')}</h2>${hist.length ? `<div class="hist"><div class="hint" style="font-weight:600"><span>${t('hDate')}</span><span>${t('hGlobal')}</span><span>${t('hLocal')}</span></div>${hist.map(g => `<div><span>${fdate(g.date)}</span><span>${isLocalG(g) ? t('dealersN', { n: g.n || 0 }) : '<span class="ltr">$' + num(g.usd) + '</span>'}</span><span>${jd(gRange(g))}</span></div>`).join('')}</div>` : `<p class="hint">${t('noGuide')}</p>`}</section></div></div>
   <section class="card stack g12" aria-labelledby="mH"><h2 id="mH">${t('members')}</h2>${mem.length ? mem.map(id => { const p = prof(id); return `<div class="sb" style="align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px"><span class="stack"><strong>${esc(txt(p.name))}${id === ME ? ` <span class="badge b-grey">${t('youTag')}</span>` : ''}</strong><span class="hint">${p.role === 'both' ? t('roleSB') : p.role === 'buyer' ? t('roleB') : t('roleS')} · ${esc(txt(p.company))} · ${lb(AREA[p.area]) || ''}</span></span><span class="btns" style="align-items:center">${verBadge(id)}<button type="button" class="btn sm" data-act="verify" data-id="${esc(id)}">${isVer(id) ? t('unverify') : t('verify')}</button></span></div>`; }).join('') : `<p class="hint">${t('noMembers')}</p>`}</section></div>` };
 };
 
@@ -899,7 +944,9 @@ const ACT = {
   reset: () => { resetAsk = true; render(false); }, resetNo: () => { resetAsk = false; render(false); },
   resetYes: () => { const keepUser = ME; P = freshLocal(S.lang); P.user = keepUser; Object.assign(S, { listings: P.listings, offers: P.offers, ratings: P.ratings || [], guide: P.guide, verified: P.verified, seen: P.seen }); saveLocal(); draft = newDraft(); team = null; resetAsk = false; flash = null; go('home'); },
   demoAs: (id, b) => { if (!DEMO[id]) return; ME = id; saveLocal(); draft = newDraft(); offerFor = null; const p = DEMO[id]; go((b && b.dataset.to) || (p.role === 'buyer' ? 'buyer' : intent === 'buyer' && p.role !== 'seller' ? 'buyer' : 'seller')); },
-  signOut: () => { ME = null; saveLocal(); draft = newDraft(); go('home'); },
+  signOut: () => { if (MODE === 'shared' && SHARED && SHARED.fb && FB && FB.auth) { FB.auth.signOut().then(() => go('home')); return; } ME = null; saveLocal(); draft = newDraft(); go('home'); },
+  fbSignIn: async () => { if (!FB || !FB.auth) return; fbMsg = ''; const p = new window.firebase.auth.GoogleAuthProvider();
+    try { await FB.auth.signInWithPopup(p); } catch (e) { const c = e && e.code; if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment') { try { await FB.auth.signInWithRedirect(p); } catch (e2) { fbMsg = t('gErr'); render(false); } } else if (c !== 'auth/popup-closed-by-user' && c !== 'auth/cancelled-popup-request') { fbMsg = t('gErr') + (c ? ' (' + c + ')' : ''); render(false); } } },
   practiceOn: () => { if (!SHARED) return; P.practice = true; stopShared(); saveLocal(); go(ME ? (DEMO[ME].role === 'buyer' ? 'buyer' : 'seller') : 'sign-in'); },
   practiceOff: () => { if (!SHARED) return; P.practice = false; saveLocal(); startShared(); go('home'); },
   acctRole: id => { acct.role = id; render(false); },
@@ -937,7 +984,7 @@ const ACT = {
     const l = L(id); busy = true; const ok = await sendOffer(id, +offerPrice); busy = false; if (ok === false) return; offerFor = null; offerPrice = ''; offerErr = false; setFlash(t('offerSent', { name: l ? disp(l.seller) : '' }), 'buyer', 'my-offers', t('navMyOffers')); render(false); },
   withdraw: async id => { const o = O(id); if (o && o.status === 'open' && guard()) await setO(id, { status: 'withdrawn', updated: Date.now() }); render(false); },
   confirmW: async id => { if (!guard()) return; await buyerConfirm(id); render(false); },
-  publish: async () => { if (!teamOk() || !guard()) return; const e = { date: team.date, usd: +team.usd, rate: +team.rate, dl: +team.dl, dh: +team.dh };
+  publish: async () => { if (!teamOk() || !guard()) return; const e = { date: team.date, lo: +team.lo, hi: +team.hi, n: Math.round(+team.n), src: 'local' };
     S.guide = S.guide.filter(g => g.date !== e.date).concat([e]); const ok = await put('guide', e.date, e); if (!ok) return; teamMsg = t('publishedMsg', { date: fdate(e.date), g: jd(gRange(e)) }); render(false); },
   verify: async id => { if (!guard()) return; if (isVer(id)) { S.verified = Object.assign({}, S.verified); delete S.verified[id]; await drop('verified', id); } else { S.verified = Object.assign({}, S.verified, { [id]: 1 }); await put('verified', id, { at: Date.now() }); } render(false); }
 };
@@ -1006,7 +1053,7 @@ function stopShared() {
   ME = P.user && DEMO[P.user] ? P.user : null; draft = newDraft(); acct = null;
 }
 (async () => {
-  if (!window.claude || typeof window.claude.use !== 'function') return;
+  if (!window.claude || typeof window.claude.use !== 'function') { fbBoot(); return; }
   let db, user, assets;
   try { [db, user, assets] = await Promise.all([window.claude.use('db'), window.claude.use('user'), window.claude.use('assets')]); } catch (e) { return; }
   if (!db || !user) return;
